@@ -256,7 +256,7 @@ input[type="text"].card {
 }
 
 .cardgroup>*>* {
-    padding: 10px;
+    padding-left: 5px;
 }
 
 .card_2_columns {

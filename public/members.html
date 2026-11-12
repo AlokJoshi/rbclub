@@ -549,7 +549,8 @@
 		</section>
 
 		<!-- Convention Card Section -->
-		<section style="display:none">
+		<!-- <section style="display:none"> -->
+		<section>
 			<header>
 				<h2>Convention Card</h2>
 			</header>
@@ -561,7 +562,7 @@
 				</div>
 				<div class="cardgroup">
 
-					<div style="display:grid;grid-template-columns:auto 1fr;gap:10px; align-items:center;">
+					<div style="display:grid;grid-template-columns:auto 1fr;gap:10px; align-items:center;border-top:2px solid #333;">
 						<span style="font-weight:bold;">GENLERAL APPROACH</span>
 						<input type="text" class="card" id="generalapproach" name="what" autocomplete="off"
 							placeholder="SAYC, ACOL, Other" />
@@ -623,8 +624,10 @@
 					</div>
 				</div> <!-- end of cardgroup -->
 				<div class="cardgroup">
+					<span style="font-weight:bold;border-top:2px solid #333;display: flex;
+    justify-content: space-around;">NOTRUMP OPENING BIDS</span>
 					<div id="notrumpopeningbids" class="card_2_columns">
-						<div style="display: flex; flex-direction: column;border: 1px solid #333;"><!-- column 1 -->
+						<div style="display: flex; flex-direction: column;"><!-- column 1 -->
 							<div style="display:grid;grid-template-columns: repeat(4, 1fr);justify-content: center">
 								<span style="text-align:center;font-weight:bold">1NT</span>
 								<input type="number" id="onent_start" class="card" />
@@ -659,7 +662,7 @@
 								<input type="checkbox" class="card alertable" id="forcingstayman" name="forcingstayman" />
 							</div>
 						</div> <!-- end of column 1 1NT -->
-						<div style="display: flex; flex-direction: column;border: 1px solid #333;"><!-- column 2 -->
+						<div style="display: flex; flex-direction: column;border-left: 1px solid #333;"><!-- column 2 -->
 							<div style="display:grid;grid-template-columns: 20px auto;justify-content: center">
 								<span>3C</span>
 								<input type="text" class="card" id="onent_threec" name="onent_threec" />
@@ -676,57 +679,58 @@
 								<span>3S</span>
 								<input type="text" class="card" id="onent_threes" name="onent_threes" />
 							</div>
-							<div style="display:grid;grid-template-columns: 100px auto;justify-content: center">
+							<div style="display:flex;justify-content: space-between;">
 								<span>4D, 4H transfer</span>
 								<input type="checkbox" class="card" id="onent_fourdh" name="onent_fourdh" />
 							</div>
-							<div class="alertable" style="display:grid;grid-template-columns: 1fr 1fr;justify-content: left">
+							<div class="alertable" style="display:flex;justify-content: space-between;">
 								<span>Smolen</span>
 								<input type="checkbox" class="card" id="onent_smolen" name="onent_smolen" />
 							</div>
-							<div class="alertable" style="display:grid;grid-template-columns: 1fr 1fr;justify-content: left">
-								<div style="display:grid;grid-template-columns: auto 1fr;">
-									<span>Lebensohl</span>
-									<input type="checkbox" class="card" id="onent_lebensohl" name="onent_lebensohl" />
-								</div>
-								<div style="display:grid;grid-template-columns: auto 1fr;">
-									<select class="card" id="onent_lebensohl_denies" name="onent_lebensohl_denies">
-										<option value="none">None</option>
-										<option value="Fast">Fast</option>
-										<option value="Slow">Slow</option>
-									</select>
-									<span>denies</span>
-								</div>
+							<div class="alertable" style="display:flex;justify-content: space-between;">
+								<span>Lebensohl</span>
+								<input type="checkbox" class="card" id="onent_lebensohl" name="onent_lebensohl" />
+								<select class="card" style="font-size:smaller;" id="onent_lebensohl_denies" name="onent_lebensohl_denies">
+									<option value="none" style="font-size:smaller">None</option>
+									<option value="Fast"  style="font-size:smaller">Fast</option>
+									<option value="Slow"  style="font-size:smaller">Slow</option>
+								</select>
+								<span>denies</span>
 							</div>
 						</div> <!-- end of column 2 1NT-->
 					</div><!--end of 1NT-->
 
-					<div style="display: flex; flex-direction: column;"><!-- column 3 (2NT and 3NT) -->
-						<div style="border:1px solid #333">
+					<!-- 2NT -->
+					<div style="display: flex; flex-direction: column;border-top:2px solid #333">
+						<div>
 							<div style="display:flex; align-items: center;">
 								<span style="font-weight: bold; display:inline-block; width: 100px;">2NT</span>
 								<input type="number" class="card" id="twont_start_input" name="twont_start_input" />
 								<span style="font-weight: bold; display:inline-block; width: 100px;">-</span>
 								<input type="number" class="card" id="twont_end_input" name="twont_end_input" />
 							</div>
-							<div style="display:flex; align-items: center;">
+							<div style="display:flex; justify-content: space-between;">
 								<span>Puppet Stayman</span>
 								<input type="checkbox" class="card" id="twont_puppet_stayman" name="twont_puppet_stayman" />
 							</div>
-							<div>
-								<span style="font-weight: bold;">Transfer Responses</span>
+							<div style="display:flex; justify-content: space-between;">
+								<span style="font-weight: bold;">Transfer Responses:</span>
+								<span>Jacoby</span>
+								<input type="checkbox" class="card" id="twont_jacoby" name="twont_jacoby" />
+								<span>Texas</span>
+								<input type="checkbox" class="card" id="twont_texas" name="twont_texas" />
 							</div>
 							<div style="display:flex; align-items: center;">
 								<span>3S</span>
 								<input type="text" class="card" id="twont_3s" name="twont_3s" />
 							</div>
 						</div>
-						<div style="border:1px solid #333">
+						<div style="border-top:2px solid #333">
 							<div style="display:flex; align-items: center;">
 								<span style="font-weight: bold; display:inline-block; width: 100px;">3NT</span>
-									<input type="number" id="threent_start" class="card" min="0" max="37"/>
-									<span style="font-weight: bold; display:inline-block; width: 100px;">-</span>
-									<input type="number" id="threent_end" class="card" min="0" max="37"/>
+								<input type="number" id="threent_start" class="card" min="0" max="37" />
+								<span style="font-weight: bold; display:inline-block; width: 100px;">-</span>
+								<input type="number" id="threent_end" class="card" min="0" max="37" />
 							</div>
 							<div class="alertable">
 								<input type="text" class="card" id="threent_special" name="threent_special" />
@@ -738,8 +742,8 @@
 						<div>
 							<input type="text" class="card" id="threent_conventional" name="threent_conventional" />
 						</div>
-					</div><!-- end column 3 -->
-					<div id="majoropenings" style="display:flex;flex-direction: column;border:3px solid #333">
+					</div>
+					<div id="majoropenings" style="display:flex;flex-direction: column;border-top:2px solid #333">
 						<div>
 							<span style="font-weight: bold;align-items: center;justify-content: center;display: flex;">Major
 								Opening</span>
@@ -814,16 +818,20 @@
 							<input type="checkbox" class="card" id="major_2nt_response_forcing" name="major_2nt_response_forcing" />
 							<span>Inv.</span>
 							<input type="checkbox" class="card" id="major_2nt_response_inv" name="major_2nt_response_inv" />
-							<input type="number" class="card" name="major_2nt_response_start" id="major_2nt_response_start" min="10" max="12" />
-							<input type="number" class="card" name="major_2nt_response_end" id="major_2nt_response_end" min="13" max="15" />
+							<input type="number" class="card" name="major_2nt_response_start" id="major_2nt_response_start" min="10"
+								max="12" />
+							<input type="number" class="card" name="major_2nt_response_end" id="major_2nt_response_end" min="13"
+								max="15" />
 						</div>
 						<div style="display:flex;justify-content: space-between;">
 							<span>3NT:</span>
-							<input type="number" class="card" name="major_3nt_response_start" id="major_3nt_response_start" min="12" max="14" />
-							<span> to </span>
-							<input type="number" class="card" name="major_3nt_response_end" id="major_3nt_response_end" min="15" max="17" />
+							<input type="number" class="card" name="major_3nt_response_start" id="major_3nt_response_start" min="12"
+								max="14" />
+							<span>to</span>
+							<input type="number" class="card" name="major_3nt_response_end" id="major_3nt_response_end" min="15"
+								max="17" />
 						</div>
-						<div style="display:grid;grid-template-columns: repeat(8,40px);justify-content: space-between;">
+						<div style="display:grid;grid-template-columns: repeat(8,30px);justify-content: space-between;">
 							<span class="alertable">Drury</span>
 							<input type="checkbox" class="card" id="major_drury" name="major_drury" />
 							<span class="alertable">Reverse</span>
@@ -841,7 +849,7 @@
 					</div> <!-- end of major openings -->
 
 					<!-- minor openings -->
-					<div id="minoropenings" style="display:flex;flex-direction: column;border:3px solid #333">
+					<div id="minoropenings" style="display:flex;flex-direction: column;border-top:2px solid #333">
 						<div>
 							<span style="font-weight: bold;align-items: center;justify-content: center;display: flex;">Minor
 								Opening</span>
@@ -910,7 +918,7 @@
 						<div style="display:flex;justify-content: space-between;">
 							<span>1NT/1C:</span>
 							<input type="number" class="card" id="onentoveroneclub_start_input" name="onentoveroneclub_start_input" />
-							<span> to </span>
+							<span>to</span>
 							<input type="number" class="card" id="onentoveroneclub_end_input" name="onentoveroneclub_end_input" />
 						</div>
 						<div style="display:flex;justify-content: space-between;">
@@ -919,14 +927,16 @@
 							<input type="checkbox" class="card" id="minor_2nt_response_forcing" name="minor_2nt_response_forcing" />
 							<span>Inv.</span>
 							<input type="checkbox" class="card" id="minor_2nt_response_inv" name="minor_2nt_response_inv" />
-							<input type="number" class="card" id="minor_2nt_response_inv_start_input" name="minor_2nt_response_inv_start_input" />
-							<span> to </span>
-							<input type="number" class="card" id="minor_2nt_response_inv_end_input" name="minor_2nt_response_inv_end_input" />
+							<input type="number" class="card" id="minor_2nt_response_inv_start_input"
+								name="minor_2nt_response_inv_start_input" />
+							<span>to</span>
+							<input type="number" class="card" id="minor_2nt_response_inv_end_input"
+								name="minor_2nt_response_inv_end_input" />
 						</div>
 						<div style="display:flex;justify-content: space-between;">
 							<span>3NT:</span>
 							<input type="number" class="card" id="minor_3nt_start_input" name="minor_3nt_start_input" />
-							<span> to </span>
+							<span>to</span>
 							<input type="number" class="card" id="minor_3nt_end_input" name="minor_3nt_end_input" />
 						</div>
 						<div style="display:flex;justify-content: space-between;">
@@ -937,7 +947,7 @@
 					</div><!-- end of minor openings -->
 
 					<!-- two level openings -->
-					<div style="display: grid; grid-template-columns: 3fr 2fr; flex-direction: column;border: 1px solid #333;">
+					<div style="display: grid; grid-template-columns: 3fr 2fr; flex-direction: column;border-top: 2px solid #333;">
 						<!-- two level openings -->
 						<div style="border-right:1px solid #333;"><!--first column-->
 							<span style="font-weight: bold;">DESCRIBE</span>
@@ -945,7 +955,7 @@
 								<div style="display:flex;justify-content: space-between;">
 									<span>2C:</span>
 									<input type="number" class="card" name="2c_input_start" id="2c_input_start" />
-									<span> to </span>
+									<span>to</span>
 									<input type="number" class="card" name="2c_input_end" id="2c_input_end" />
 									<span>HCP</span>
 								</div>
@@ -967,7 +977,7 @@
 							<div>
 								<span>2D</span>
 								<input type="number" class="card" name="2d_input_start" id="2d_input_start" min="5" max="9" />
-								<span> to </span>
+								<span>to</span>
 								<input type="number" class="card" name="2d_input_end" id="2d_input_end" min="7" max="13" />
 								<span>HCP</span>
 							</div>
@@ -988,7 +998,7 @@
 							<div>
 								<span>2H</span>
 								<input type="number" class="card" name="2h_input_start" id="2h_input_start" min="5" max="9" />
-								<span> to </span>
+								<span>to</span>
 								<input type="number" class="card" name="2h_input_end" id="2h_input_end" min="7" max="13" />
 								<span>HCP</span>
 							</div>
@@ -1009,7 +1019,7 @@
 							<div>
 								<span>2S</span>
 								<input type="number" class="card" name="2s_input_start" id="2s_input_start" min="5" max="9" />
-								<span> to </span>
+								<span>to</span>
 								<input type="number" class="card" name="2s_input_end" id="2s_input_end" min="5" max="9" />
 								<span>HCP</span>
 							</div>
@@ -1073,7 +1083,8 @@
 
 					<!-- Other Conv. Calls-->
 					<div>
-						<span style="font-weight: bold;">OTHER CONVENTIONAL CALLS</span>
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">OTHER CONVENTIONAL CALLS</span>
 						<div style="display:flex;gap:20px;flex-wrap: wrap;row-gap:0px">
 							<div>
 								<span class="alertable">New Minor Forcing</span>
@@ -1106,197 +1117,421 @@
 									name="fourth_suit_forcing_game_checkbox" />
 							</div>
 							<div>
-								<input type="text" class="card alertable" id="other_conv_1" name="other_conv_1" title="Other Convention 1" />
+								<input type="text" class="card alertable" id="other_conv_1" name="other_conv_1"
+									title="Other Convention 1" />
 							</div>
 							<div>
-								<input type="text" class="card alertable" id="other_conv_2" name="other_conv_2" title="Other Convention 2" />
+								<input type="text" class="card alertable" id="other_conv_2" name="other_conv_2"
+									title="Other Convention 2" />
 							</div>
 							<div>
-								<input type="text" class="card alertable" id="other_conv_3" name="other_conv_3" title="Other Convention 3" />
+								<input type="text" class="card alertable" id="other_conv_3" name="other_conv_3"
+									title="Other Convention 3" />
 							</div>
 						</div>
 					</div><!--end Other Conv. Calls-->
 
 					<!--Spl Double,  NT overcalls etc-->
-					<div style="display:grid;grid-template-columns: repeat(2, 1fr);">
-						<!-- first column -->
-						<div style="display:flex;flex-direction:column;border: 3px solid #333;">
-							<span style="font-weight: bold;text-align: center;">SPECIAL DOUBLES</span>
-							<div style="display:flex">
-								<span>After Overcall:</span> <span class="alertable">Penalty</span>>
-								<input type="checkbox" class="card" id="special_doubles_after_overcall_penalty_checkbox"
-									name="special_doubles_after_overcall_penalty_checkbox" />
-								<input type="text" style="width: 60px" class="card" id="special_doubles_after_overcall_penalty_text"
-									name="special_doubles_after_overcall_penalty_text" />
-							</div>
-							<div style="display:flex">
-								<span>Negative:</span>
-								<input type="checkbox" class="card" id="special_doubles_negative_checkbox"
-									name="special_doubles_negative_checkbox" />
-								<span>thru</span>
-								<input type="text" style="width: 60px" class="card" id="special_doubles_negative_thru_text"
-									name="special_doubles_negative_thru_text" />
-							</div>
-							<div style="display:flex">
-								<span>Responsive:</span>
-								<input type="checkbox" class="card" id="special_doubles_responsive_checkbox"
-									name="special_doubles_responsive_checkbox" />
-								<span>thru</span>
-								<input type="text" style="width: 60px" class="card" id="special_doubles_responsive_thru_text"
-									name="special_doubles_responsive_thru_text" />
-								<span>Maximal</span>
-								<input type="checkbox" class="card" id="special_doubles_responsive_maximal_checkbox"
-									name="special_doubles_responsive_maximal_checkbox" />
-							</div>
-							<div style="display:flex">
-								<span class="alertable">Support:</span>
-								<span class="alertable">Double</span>
-								<input type="checkbox" class="card" id="special_doubles_support_double_checkbox"
-									name="special_doubles_support_double_checkbox" />
-								<span class="alertable">thru</span>
-								<select class="card"name="special_doubles_support_through_text" id="special_doubles_support_through_text">
-									<option value="3C">3C</option>
-									<option value="3D">3D</option>
-									<option value="3H">3H</option>
-									<option value="3S">3S</option>
-								</select>
-								<span class="alertable">Redbl</span>
-								<input type="checkbox" class="card" id="special_doubles_support_redbl_checkbox"
-									name="special_doubles_support_redbl_checkbox" />
-							</div>
-							<div style="display:flex">
-								<span>Card-showing</span>
-								<input type="checkbox" class="card" id="special_doubles_card_showing_checkbox"
-									name="special_doubles_card_showing_checkbox" />
-								<span>Min. Offshape T/O</span>
-								<input type="checkbox" class="card" id="special_doubles_min_offshape_to_checkbox"
-									name="special_doubles_min_offshape_to_checkbox" />
-							</div>
-							<div style="display:flex">
-								<input type="text" class="card alertable" id="special_doubles_other_convention_text"
-									name="special_doubles_other_convention_text" />
-							</div>
+					<div style="display:grid;">
+						<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">SPECIAL DOUBLES</span>
+						<div style="display:flex;justify-content:space-between;">
+							<span>After Overcall:</span> <span class="alertable">Penalty</span>
+							<input type="checkbox" class="card" id="special_doubles_after_overcall_penalty_checkbox"
+								name="special_doubles_after_overcall_penalty_checkbox" />
+							<input type="text" style="width:100px" class="card" id="special_doubles_after_overcall_penalty_text"
+								name="special_doubles_after_overcall_penalty_text" />
+						</div>
+						<div style="display:flex;justify-content:space-between;">
+							<span>Negative:</span>
+							<input type="checkbox" class="card" id="special_doubles_negative_checkbox"
+								name="special_doubles_negative_checkbox" />
+							<span>thru</span>
+							<input type="text" style="width:100px" class="card" id="special_doubles_negative_thru_text"
+								name="special_doubles_negative_thru_text" />
+						</div>
+						<div style="display:flex;justify-content:space-between;">
+							<span>Responsive:</span>
+							<input type="checkbox" class="card" id="special_doubles_responsive_checkbox"
+								name="special_doubles_responsive_checkbox" />
+							<span>thru</span>
+							<input type="text" style="width:100px" class="card" id="special_doubles_responsive_thru_text"
+								name="special_doubles_responsive_thru_text" />
+							<span>Maximal</span>
+							<input type="checkbox" class="card" id="special_doubles_responsive_maximal_checkbox"
+								name="special_doubles_responsive_maximal_checkbox" />
+						</div>
+						<div style="display:flex;justify-content:space-between;">
+							<span class="alertable">Support:</span>
+							<span class="alertable">Double</span>
+							<input type="checkbox" class="card" id="special_doubles_support_double_checkbox"
+								name="special_doubles_support_double_checkbox" />
+							<span class="alertable">thru</span>
+							<input type="text" style="width:100px" class="card" id="special_doubles_support_through_text"
+								name="special_doubles_support_through_text" />
+							<span class="alertable">Redbl</span>
+							<input type="checkbox" class="card" id="special_doubles_support_redbl_checkbox"
+								name="special_doubles_support_redbl_checkbox" />
+						</div>
+						<div style="display:flex;justify-content:space-between;">
+							<span>Card-showing</span>
+							<input type="checkbox" class="card" id="special_doubles_card_showing_checkbox"
+								name="special_doubles_card_showing_checkbox" />
+							<span>Min. Offshape T/O</span>
+							<input type="checkbox" class="card" id="special_doubles_min_offshape_to_checkbox"
+								name="special_doubles_min_offshape_to_checkbox" />
+						</div>
+						<div style="display:flex">
+							<input type="text" class="card alertable" style="width:100%" id="special_doubles_other_convention_text"
+								name="special_doubles_other_convention_text" />
+						</div>
 
-							<!-- Simple Overcall section -->
-							<div style="display:flex;flex-direction:column;border: 3px solid #333;">
-								<span style="font-weight: bold;text-align: center;">SIMPLE OVERCALL</span>
-								<div>
-									<span>1 Level</span>
-									<input type="number" class="card" name="simple_overcall_1_level_input_start" id="simple_overcall_1_level_input_start" />
-									<span> to </span>
-									<input type="number" class="card" name="simple_overcall_1_level_input_end" id="simple_overcall_1_level_input_end" />
-									<span>HCP (Usually)</span>
-								</div>
-								<div>
-									<span>Often 4 cards</span>
-									<input type="checkbox" class="card" name="simple_overcall_often_4_cards_checkbox" id="simple_overcall_1_level_input_start" />
-									<span>Very light style</span>
-									<input type="checkbox" class="card" name="simple_overcall_very_light_style_checkbox" id="simple_overcall_very_light_style_checkbox" />
-								</div>
-								<span style="font-weight: bold;text-align: center;">RESPONSES</span>
-								<div>
-									<span>New Suit:</span>
-									<span>Forcing</span>
-									<input type="checkbox" class="card" name="simple_overcall_new_suit_forcing_checkbox" id="simple_overcall_new_suit_forcing_checkbox" />
-									<span>NFConst</span>
-									<input type="checkbox" class="card" name="simple_overcall_new_suit_nfconst_checkbox" id="simple_overcall_new_suit_nfconst_checkbox" />
-									<span>NF</span>
-									<input type="checkbox" class="card" name="simple_overcall_new_suit_nf_checkbox" id="simple_overcall_new_suit_nf_checkbox" />
-								</div>
-								<div>
-									<span>Jump Raise:</span>
-									<span>Forcing</span>
-									<input type="checkbox" class="card" name="simple_overcall_jump_raise_forcing_checkbox" id="simple_overcall_new_suit_forcing_checkbox" />
-									<span>Inv.</span>
-									<input type="checkbox" class="card" name="simple_overcall_jump_raise_inv_checkbox" id="simple_overcall_new_suit_nfconst_checkbox" />
-									<span>Weak</span>
-									<input type="checkbox" class="card" name="simple_overcall_jump_raise_weak_checkbox" id="simple_overcall_new_suit_nf_checkbox" />
-								</div>
-							</div>
+						<!-- Simple Overcall section -->
+						<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">SIMPLE OVERCALL</span>
+						<div>
+							<span>1 Level</span>
+							<input type="number" class="card" name="simple_overcall_1_level_input_start"
+								id="simple_overcall_1_level_input_start" />
+							<span>to</span>
+							<input type="number" class="card" name="simple_overcall_1_level_input_end"
+								id="simple_overcall_1_level_input_end" />
+							<span>HCP (Usually)</span>
+						</div>
+						<div>
+							<span>Often 4 cards</span>
+							<input type="checkbox" class="card" name="simple_overcall_often_4_cards_checkbox"
+								id="simple_overcall_1_level_input_start" />
+							<span>Very light style</span>
+							<input type="checkbox" class="card" name="simple_overcall_very_light_style_checkbox"
+								id="simple_overcall_very_light_style_checkbox" />
+						</div>
+						<span style="font-weight: bold;text-align: center;">RESPONSES</span>
+						<div>
+							<span>New Suit:</span>
+							<span>Forcing</span>
+							<input type="checkbox" class="card" name="simple_overcall_new_suit_forcing_checkbox"
+								id="simple_overcall_new_suit_forcing_checkbox" />
+							<span>NFConst</span>
+							<input type="checkbox" class="card" name="simple_overcall_new_suit_nfconst_checkbox"
+								id="simple_overcall_new_suit_nfconst_checkbox" />
+							<span>NF</span>
+							<input type="checkbox" class="card" name="simple_overcall_new_suit_nf_checkbox"
+								id="simple_overcall_new_suit_nf_checkbox" />
+						</div>
+						<div>
+							<span>Jump Raise:</span>
+							<span>Forcing</span>
+							<input type="checkbox" class="card" name="simple_overcall_jump_raise_forcing_checkbox"
+								id="simple_overcall_new_suit_forcing_checkbox" />
+							<span>Inv.</span>
+							<input type="checkbox" class="card" name="simple_overcall_jump_raise_inv_checkbox"
+								id="simple_overcall_new_suit_nfconst_checkbox" />
+							<span>Weak</span>
+							<input type="checkbox" class="card" name="simple_overcall_jump_raise_weak_checkbox"
+								id="simple_overcall_new_suit_nf_checkbox" />
+						</div>
+						<!-- </div> -->
 
-							<!-- Jump Overcall -->
-							<div style="display:flex;border:3px solid #333;">
-								<span class="alertable">Strong</span>
-								<input type="checkbox" class="card alertable" name="jump_overcall_strong_checkbox" id="jump_overcall_strong_checkbox" />
-								<span class="alertable">Intermediate</span>
-								<input type="checkbox" class="card alertable" name="jump_overcall_intermediate_checkbox" id="jump_overcall_intermediate_checkbox" />
-								<span>Weak</span>
-								<input type="checkbox" class="card" name="jump_overcall_weak_checkbox" id="jump_overcall_weak_checkbox" />
-							</div>
+						<!-- Jump Overcall -->
+						<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">JUMP OVERCALL</span>
+						<div style="display:flex;">
+							<span class="alertable">Strong</span>
+							<input type="checkbox" class="card alertable" name="jump_overcall_strong_checkbox"
+								id="jump_overcall_strong_checkbox" />
+							<span class="alertable">Intermediate</span>
+							<input type="checkbox" class="card alertable" name="jump_overcall_intermediate_checkbox"
+								id="jump_overcall_intermediate_checkbox" />
+							<span>Weak</span>
+							<input type="checkbox" class="card" name="jump_overcall_weak_checkbox" id="jump_overcall_weak_checkbox" />
+						</div>
+						<!-- </div> -->
 
-							<!-- Opening Preempts -->
-							<div style="display:flex;border:3px solid #333;">
-								<div style="display:flex;">
-									<span>3/4-bids</span>
-									<div>
-										<span>Sound</span>
-										<input type="checkbox" class="card" name="opening_preempts_sound_checkbox" id="opening_preempts_sound_checkbox" />
-									</div>
-									<div>
-										<span>Light</span>
-										<input type="checkbox" class="card" name="opening_preempts_light_checkbox" id="opening_preempts_light_checkbox" />
-									</div>
-									<div>
-										<span>Very Light</span>
-										<input type="checkbox" class="card" name="opening_preempts_very_light_checkbox" id="opening_preempts_very_light_checkbox" />
-									</div>
-								</div>
-								<div style="display:flex;align-items:center;">
-									<span class="alertable">Conv./Resp</span>
-									<input type="text" style="width: 60px" class="card alertable" id="opening_preempts_conv_res_text"
-										name="opening_preempts_conv_res_text" />
-								</div>
+						<!-- Opening Preempts -->
+						<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">OPENING PREEMPTS</span>
+						<div style="display:flex;align-items:center;justify-content: space-between;">
+							<span>3/4-bids</span>
+							<div style="display:grid">
+								<span>Sound</span>
+								<input type="checkbox" class="card" name="opening_preempts_sound_checkbox"
+									id="opening_preempts_sound_checkbox" />
 							</div>
+							<div style="display:grid">
+								<span>Light</span>
+								<input type="checkbox" class="card" name="opening_preempts_light_checkbox"
+									id="opening_preempts_light_checkbox" />
+							</div>
+							<div style="display:grid">
+								<span>Very Light</span>
+								<input type="checkbox" class="card" name="opening_preempts_very_light_checkbox"
+									id="opening_preempts_very_light_checkbox" />
+							</div>
+						</div>
+						<div style="display:flex;align-items:center;">
+							<span class="alertable">Conv./Resp</span>
+							<input type="text" style="width: 100%" class="card alertable" id="opening_preempts_conv_res_text"
+								name="opening_preempts_conv_res_text" />
+						</div>
+						<!-- </div> -->
+
+						<!-- Direct Cuebids -->
+						<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">DIRECT CUEBIDS</span>
+						<div style="display:grid;grid-template-columns: 2fr 1fr 1fr;">
+							<span>Over</span>
+							<span>Minor</span>
+							<span>Major</span>
+							<span>Natural</span>
+							<input type="checkbox" class="card alertable" name="direct_cuebids_natural_minor_checkbox"
+								id="direct_cuebids_natural_minor_checkbox" />
+							<input type="checkbox" class="card alertable" name="direct_cuebids_natural_major_checkbox"
+								id="direct_cuebids_natural_major_checkbox" />
+							<span>Strong T/O</span>
+							<input type="checkbox" class="card" name="direct_cuebids_strong_minor_checkbox"
+								id="direct_cuebids_strong_minor_checkbox" />
+							<input type="checkbox" class="card" name="direct_cuebids_strong_major_checkbox"
+								id="direct_cuebids_strong_major_checkbox" />
+							<span>Michaels</span>
+							<input type="checkbox" class="card" name="direct_cuebids_michaels_minor_checkbox"
+								id="direct_cuebids_michaels_minor_checkbox" />
+							<input type="checkbox" class="card" name="direct_cuebids_michaels_major_checkbox"
+								id="direct_cuebids_michaels_major_checkbox" />
+						</div>
+						<!-- </div> -->
+
+						<!-- notrump overcalls -->
+
+						<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">NOTRUMP OVERCALLS</span>
+						<div>
+							<span style="font-weight:bold">Direct:</span>
+							<input type="number" class="card" name="direct_nt_overcall_input_start"
+								id="direct_nt_overcall_input_start" />
+							<span>to</span>
+							<input type="number" class="card" name="direct_nt_overcall_input_end" id="direct_nt_overcall_input_end" />
+							<span>Systems on</span>
+							<input type="checkbox" class="card" id="nt_overcall_systems_on_checkbox"
+								name="nt_overcall_systems_on_checkbox" />
+						</div>
+						<div style="display:flex;align-items:center;">
+							<span class="alertable">Conv.</span>
+							<input type="checkbox" class="card alertable" id="nt_direct_overcall_convention_checkbox"
+								name="nt_direct_overcall_convention_checkbox" />
+							<input type="text" style="width: 100%" class="card alertable" id="nt_direct_overcall_convention_text"
+								name="nt_direct_overcall_convention_text" />
+						</div>
+						<div>
+							<span style="font-weight:bold">Balancing:</span>
+							<input type="number" class="card" name="nt_overcall_balancing_input_start"
+								id="nt_overcall_balancing_input_start" />
+							<span>to</span>
+							<input type="number" class="card" name="nt_overcall_balancing_input_end"
+								id="nt_overcall_balancing_input_end" />
+						</div>
+						<div>
+							<span>Jump to 2NT:</span>
+							<span>Minors:</span>
+							<input type="checkbox" class="card" id="nt_overcall_jumpto2nt_minors_checkbox"
+								name="nt_overcall_jumpto2nt_minors_checkbox" />
+							<span>2Lowest:</span>
+							<input type="checkbox" class="card" id="nt_overcall_jumpto2nt_2lowest_checkbox"
+								name="nt_overcall_jumpto2nt_2lowest_checkbox" />
+						</div>
+						<div style="display:flex;align-items:center;">
+							<span class="alertable">Conv.</span>
+							<input type="checkbox" class="card alertable" id="nt_balancing_overcall_convention_checkbox"
+								name="nt_balancing_overcall_convention_checkbox" />
+							<input type="text" style="width: 100%" class="card alertable" id="nt_balancing_overcall_convention_text"
+								name="nt_balancing_overcall_convention_text" />
+						</div>
+						<!-- </div> -->
+						<!-- Defense vs notrump -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">DEFENSE VS NOTRUMP</span>
+						<div style="display:grid;grid-template-columns: 1fr 3fr 3fr;gap: 3px;">
+							<!-- line 1 -->
+							<span>vs</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_input1"
+								name="nt_defense_vs_notrump_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_input2"
+								name="nt_defense_vs_notrump_input2" />
+							<!-- line 2 -->
+							<span>2C</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2c_input1"
+								name="nt_defense_vs_notrump_2c_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2c_input2"
+								name="nt_defense_vs_notrump_2c_input2" />
+							<span>2D</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2d_input1"
+								name="nt_defense_vs_notrump_2d_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2d_input2"
+								name="nt_defense_vs_notrump_2d_input2" />
+							<span>2H</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2h_input1"
+								name="nt_defense_vs_notrump_2h_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2h_input2"
+								name="nt_defense_vs_notrump_2h_input2" />
+							<span>2S</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2s_input1"
+								name="nt_defense_vs_notrump_2s_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_2s_input2"
+								name="nt_defense_vs_notrump_2s_input2" />
+							<span>Dbl</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_dbl_input1"
+								name="nt_defense_vs_notrump_dbl_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_dbl_input2"
+								name="nt_defense_vs_notrump_dbl_input2" />
+							<span class="alertable">Other</span>
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_other_input1"
+								name="nt_defense_vs_notrump_other_input1" />
+							<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_other_input2"
+								name="nt_defense_vs_notrump_other_input2" />
+						</div>
+
+						<!-- Over Opponent's T/O Double -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">OVER OPP'S T/O DOUBLE</span>
+						<div style="display: flex; align-items: center;justify-content: space-between;">
+							<span>New Suit Forcing:</span>
+							<span>1 level</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_1level_new_suit_forcing"
+								name="over_opp_to_double_1level_new_suit_forcing" />
+							<span>2 level</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_2level_new_suit_forcing"
+								name="over_opp_to_double_2level_new_suit_forcing" />
+						</div>
+						<div style="display: flex; align-items: center;justify-content: space-between;">
+							<span>Jump Shift:</span>
+							<span>Forcing</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_jump_shift_forcing"
+								name="over_opp_to_double_jump_shift_forcing" />
+							<span>Inv.</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_jump_shift_inv"
+								name="over_opp_to_double_jump_shift_inv" />
+							<span>Weak</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_jump_shift_weak"
+								name="over_opp_to_double_jump_shift_weak" />
+						</div>
+						<div>
+							<span>Redouble implies no fit</span>
+							<input type="checkbox" class="card" id="over_opp_to_double_redouble_no_fit"
+								name="over_opp_to_double_redouble_no_fit" />
+						</div>
+						<div
+							style="display: grid;grid-template-columns: 2fr 1fr 1fr 1fr; align-items: center;justify-content: space-between;">
+							<!--line1-->
+							<span class="alertable">2 NT Over</span>
+							<span class="alertable">Limit+</span>
+							<span class="alertable">Limit</span>
+							<span class="alertable">Weak</span>
+							<!--line2-->
+							<span>Majors</span>
+							<input type="checkbox" class="card alertable" id="over_opp_to_double_majors_limit_plus"
+								name="over_opp_to_double_majors_limit_plus" />
+							<input type="checkbox" class="card" id="over_opp_to_double_majors_limit"
+								name="over_opp_to_double_majors_limit" />
+							<input type="checkbox" class="card" id="over_opp_to_double_majors_weak"
+								name="over_opp_to_double_majors_weak" />
+							<!--line3-->
+							<span>Minors</span>
+							<input type="checkbox" class="card alertable" id="over_opp_to_double_minors_limit_plus"
+								name="over_opp_to_double_minors_limit_plus" />
+							<input type="checkbox" class="card" id="over_opp_to_double_minors_limit"
+								name="over_opp_to_double_minors_limit" />
+							<input type="checkbox" class="card" id="over_opp_to_double_minors_weak"
+								name="over_opp_to_double_minors_weak" />
+							<!--line4-->
+							<span>Other</span>
+							<input type="checkbox" class="card alertable" id="over_opp_to_double_other_limit_plus"
+								name="over_opp_to_double_other_limit_plus" />
+							<input type="checkbox" class="card" id="over_opp_to_double_other_limit"
+								name="over_opp_to_double_other_limit" />
+							<input type="checkbox" class="card" id="over_opp_to_double_other_weak"
+								name="over_opp_to_double_other_weak" />
 
 						</div>
 
-						<!-- second column -->
-						<div style="display:flex;flex-direction:column;border: 3px solid #333;">
-							<span style="font-weight: bold;text-align: center;">NOTRUMP OVERCALLS</span>
-							<div>
-								<span style="font-weight:bold">Direct:</span>
-								<input type="number" class="card" name="direct_nt_overcall_input_start" id="direct_nt_overcall_input_start" />
-								<span> to </span>
-								<input type="number" class="card" name="direct_nt_overcall_input_end" id="direct_nt_overcall_input_end" />
-								<span>Systems on</span>
-								<input type="checkbox" class="card" id="nt_overcall_systems_on_checkbox"
-									name="nt_overcall_systems_on_checkbox" />
-							</div>
-							<div>
-								<div style="display:flex;align-items:center;">
-									<span class="alertable">Conv.</span>
-									<input type="checkbox" class="card" id="nt_direct_overcall_convention_checkbox"
-										name="nt_direct_overcall_convention_checkbox" />
-									<input type="text" style="width: 60px" class="card" id="nt_direct_overcall_convention_text"
-										name="nt_direct_overcall_convention_text" />
-								</div>
-								<div>
-									<span style="font-weight:bold">Balancing:</span>
-									<input type="number" class="card" name="nt_overcall_balancing_input_start" id="nt_overcall_balancing_input_start" />	
-									<span> to </span>
-									<input type="number" class="card" name="nt_overcall_balancing_input_end" id="nt_overcall_balancing_input_end" />	
-								</div>
-								<div>
-									<span>Jump to 2NT:</span>
-									<span>Minors:</span>
-									<input type="checkbox" class="card" id="nt_overcall_jumpto2nt_minors_checkbox"
-										name="nt_overcall_jumpto2nt_minors_checkbox" />
-									<span>2Lowest:</span>
-									<input type="checkbox" class="card" id="nt_overcall_jumpto2nt_2lowest_checkbox"
-										name="nt_overcall_jumpto2nt_2lowest_checkbox" />
-								</div>
-								<div style="display:flex;align-items:center;">
-									<span class="alertable">Conv.</span>
-									<input type="checkbox" class="card" id="nt_balancing_overcall_convention_checkbox"
-										name="nt_balancing_overcall_convention_checkbox" />
-									<input type="text" style="width: 60px" class="card" id="nt_balancing_overcall_convention_text"
-										name="nt_balancing_overcall_convention_text" />
-								</div>
-							</div>
+						<!-- Over Opponent's T/O Double -->
+						<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">VS Opening Preempts Double is</span>
+						<div style="display: flex; align-items: center;justify-content: space-between;">
+							<span>Takeout</span>
+							<input type="checkbox" class="card" id="over_opening_preempts_double_is_takeout"
+								name="over_opening_preempts_double_is_takeout" />
+							<span>thru</span>
+							<input type="text" class="card" style="width: 50px;" id="over_opening_preempts_double_is_thru"
+								name="over_opening_preempts_double_is_thru" />
+							<span class="alertable">Penalty</span>
+							<input type="checkbox" class="card" id="over_opening_preempts_double_is_penalty"
+								name="over_opening_preempts_double_is_penalty" />
 						</div>
-					</div><!-- end Spl Double,  NT overcalls etc-->
-				</div> <!-- end of cardgroup-->
-			</div> <!-- end of content within section-->
+						<div style="display: flex; align-items: center;justify-content: space-between;">
+							<span class="alertable">Conv. Takeout</span>
+							<input type="text" class="card alertable" style="width: 100%;" id="over_opening_preempts_double_is_conv_takeout"
+							name="over_opening_preempts_double_is_conv_takeout" />
+						</div>
+						<div style="display: flex; align-items: center;justify-content: space-between;">
+							<span class="alertable">Lebensohl 2NT response</span>
+							<input type="checkbox" class="card alertable" id="over_opening_preempts_lebensohl_2nt_response"
+								name="over_opening_preempts_lebensohl_2nt_response" />
+							</div>
+							<div style="display: flex; align-items: center;justify-content: space-between;">
+								<span class="alertable">Other</span>
+								<input type="text" class="card alertable" id="over_opening_preempts_other"
+								name="over_opening_preempts_other" />
+							</div>
+							
+							<!-- Slam Conventions -->
+							<span style="font-weight: bold;display: flex;
+    justify-content: space-around;">SLAM CONVENTIONS</span>
+							<div style="display: flex; align-items: center;justify-content: space-between;">
+								<span>Gerber</span>
+								<input type="checkbox" class="card alertable" id="slam_convention_gerber"
+									name="slam_convention_gerber" />
+								<span>4NT:Blackwood</span>
+								<input type="checkbox" class="card alertable" id="slam_convention_blackwood"
+									name="slam_convention_blackwood" />
+									<span>RKC</span>
+									<input type="checkbox" class="card alertable" id="slam_convention_rkc"
+									name="slam_convention_rkc" />
+									<span>1430</span>
+									<input type="checkbox" class="card alertable" id="slam_convention_1430"
+									name="slam_convention_1430" />
+								</div>
+								<div style="display: flex; align-items: center;justify-content: space-between;">
+									<input type="text" class="card" style="width:100%" id="slam_convention_general_1"
+									name="slam_convention_general_1" />
+								</div>
+								<div style="display: flex; align-items: center;justify-content: space-between;">
+									<input type="text" class="card" style="width:100%" id="slam_convention_general_2"
+									name="slam_convention_general_2" />
+								</div>
+								<div style="display: flex; align-items: center;justify-content: space-between;">
+									<span>vs Interference: DOPI</span>
+									<input type="checkbox" class="card alertable" id="slam_convention_vs_interference_dopi"
+										name="slam_convention_vs_interference_dopi" />
+									<span>DEPO</span>
+									<input type="checkbox" class="card alertable" id="slam_convention_vs_interference_depo"
+									name="slam_convention_vs_interference_depo" />
+									<span>Level</span>
+									<input type="text" class="card" style="width:50px" id="slam_convention_vs_interference_level"
+									name="slam_convention_vs_interference_level" />
+									<span>ROPI</span>
+									<input type="checkbox" class="card alertable" id="slam_convention_vs_interference_ropi"
+									name="slam_convention_vs_interference_ropi" />
+							</div>
+
+						<!-- </div>end Spl Double,  NT overcalls etc -->
+					</div> <!-- end of cardgroup-->
+				</div> <!-- end of content within section-->
 		</section> <!-- end of convention card section -->
 	</div>
 	<!-- Copyright -->
