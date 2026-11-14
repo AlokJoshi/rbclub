@@ -1906,6 +1906,55 @@ app.get('/blogcomments/:blogid', (req, res) => {
     }
 });
 
+app.post('/conventioncard', (req, res) => {
+    const payload = req.body || {};
+    try {
+        console.log(Object.values(payload))
+        // we remove sharecardwithselect from the payload
+        const keys = Object.keys(payload).filter(k => k !== 'sharecardwithselect');
+        const stmt = db.prepare(`INSERT INTO convention_card_details (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`);
+        const result = stmt.run(...keys.map(k => payload[k]));
+        if (result.changes === 0) {
+            res.status(400).json({ success: false, message: 'The convention card could not be created' });
+            return;
+        }
+        // the convention card id returned is now used to create a record in
+        // the convention_card_shares table
+        const shareWith = payload.sharecardwithselect || [];
+        if (shareWith.length > 0) {
+            const shareStmt = db.prepare(`INSERT INTO convention_card_shares (card_id, shared_with) VALUES (?, ?)`);
+            for (const playerId of shareWith) {
+                shareStmt.run(result.lastInsertRowid, playerId);
+            }
+        }
+        res.json({ success: true, message: 'Convention card created successfully', id: result.lastInsertRowid });
+    } catch (err) {
+        console.error('Error creating convention card:', err);
+        res.status(500).json({ success: false, message: `Server error: ${err}` });
+    }
+});
+
+app.put('/conventioncard', (req, res) => {
+    const payload = req.body || {};
+    const { id } = payload;
+    if (typeof id === 'undefined') {
+        return res.status(400).json({ success: false, message: 'id is required' });
+    }
+    try {
+        const keys = Object.keys(payload).filter(k => k !== 'id');
+        console.log('Object values:', Object.values(payload))
+        const stmt = db.prepare(`UPDATE convention_card_details SET ${keys.map(k => `${k}=?`).join(',')} WHERE id=?`);
+        const result = stmt.run(...keys.map(k => payload[k]), id);
+        if (result.changes === 0) {
+            res.status(400).json({ success: false, message: `The convention card could not be updated` });
+        } else {
+            res.status(200).json({ success: true, message: `The convention card was updated successfully` });
+        }
+    } catch (err) {
+        console.error('Error updating convention card:', err);
+        res.status(500).json({ success: false, message: `Server error: ${err}` });
+    }
+});
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });

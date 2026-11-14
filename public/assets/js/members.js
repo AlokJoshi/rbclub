@@ -2290,6 +2290,84 @@ function createblog() {
   window.open('/blogs');
 }
 
+async function displayconventioncardform(isNew) {
+  const form = document.getElementById('convention_card_form');
+  if (form) {
+    form.style.display = 'block';
+    // clear all convention card fields
+    // form.reset();
+    // recreate any dynamic fields if necessary
+
+  }
+  const creatingNewConventionCardSpan = document.getElementById('creatingNewConventionCardspan');
+  if (creatingNewConventionCardSpan) {
+    creatingNewConventionCardSpan.style.display = isNew ? 'block' : 'none';
+  }
+
+  const editingConventionCarddiv = document.getElementById('editingConventionCarddiv');
+  if (editingConventionCarddiv) {
+    editingConventionCarddiv.style.display = isNew ? 'none' : 'block';
+  }
+
+  // if isNew is true, we are creating a new convention card, otherwise we are editing an existing one
+  // we want to populate the form with existing player names to share with
+  const sharecardwithselectEl = document.getElementById('sharecardwithselect');
+  if (sharecardwithselectEl) {
+    // populate the select element with existing player names
+    sharecardwithselectEl.innerHTML = '';
+
+    // const res = await fetch(`/playerdata?sortcolumn=${document.getElementById('playertable').dataset.sortcolumn}&sortorder=${document.getElementById('playertable').dataset.sortorder}`);
+    const res = await fetch(`/playerdata?sortcolumn=last&sortorder=asc`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = await res.json();
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select a player to share with';
+    sharecardwithselectEl.appendChild(defaultOption);
+    rows.forEach(player => {
+      const option = document.createElement('option');
+      option.value = player.id;
+      option.textContent = `${player.first} ${player.last}`;
+      sharecardwithselectEl.appendChild(option);
+    });
+  }
+}
+
+const CC_form = document.getElementById('convention_card_form');
+
+CC_form.addEventListener('submit', async (event) => {
+  // 1. Stop the browser from reloading the page
+  event.preventDefault();
+
+  // 2. Gather all inputs with a 'name' attribute
+  const formData = new FormData(CC_form);
+
+  // 3. Convert FormData into a plain JavaScript object
+  const payload = Object.fromEntries(formData.entries());
+
+  const isNew = document.getElementById('creatingNewConventionCardspan').style.display === 'block';
+  const method = isNew ? 'POST' : 'PUT';
+  try {
+    // 4. Send the fetch request (change method to 'PUT' to update)
+    const response = await fetch('/conventioncard', {
+      method: method, // or 'PUT'
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log('Success:', result);
+  } catch (error) {
+    console.error('Error submitting form:', error);
+  }
+});
+
 window.addEventListener('DOMContentLoaded', decide)
 
 displayPlayIntentions()
