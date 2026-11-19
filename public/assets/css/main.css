@@ -165,6 +165,7 @@ textarea {
 .convention_card {
 	width: 360px;
 }
+
 /* convention card */
 .card_1_line {
 	display: grid;
@@ -187,20 +188,20 @@ textarea {
 }
 
 input[type="text"].card {
-  width: 100%;
+	width: 100%;
 	height: 20px;
-	padding:0px;
+	padding: 0px;
 }
 
 input[type="text"].card.alertable {
-  color: red !important;
+	color: red !important;
 }
 
 /* Target Chrome, Safari, Edge, and Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+	-webkit-appearance: none;
+	margin: 0;
 }
 
 /* Target Firefox */
@@ -209,9 +210,9 @@ input::-webkit-inner-spin-button {
 } */
 
 input[type="number"].card {
-  width:30px;
-	height:20px;
-	padding:0px;
+	width: 30px;
+	height: 20px;
+	padding: 0px;
 }
 
 
@@ -222,7 +223,7 @@ input[type="checkbox"].card {
 	margin-right: 0;
 	cursor: pointer;
 	display: inline-block;
-  float: none;
+	float: none;
 }
 
 select.card {
@@ -232,7 +233,7 @@ select.card {
 	margin-right: 0;
 	cursor: pointer;
 	display: inline-block;
-  float: none;
+	float: none;
 	height: 20px;
 	line-height: 15px;
 	width: 30px;
@@ -243,26 +244,29 @@ select.card {
 input[type="checkbox"].card.alertable {
 	accent-color: red;
 }
-.alertable{
+
+.alertable {
 	color: red;
 }
+
 input[type="text"].card {
 	/* add later */
 	max-width: 1000px;
 }
-.cardgroup{
+
+.cardgroup {
 	border: 2px solid #ccc;
 	font-size: x-small;
 }
 
 .cardgroup>*>* {
-    padding-left: 5px;
+	padding-left: 5px;
 }
 
 .card_2_columns {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	padding:0;
+	padding: 0;
 }
 
 @-ms-viewport {
@@ -3437,6 +3441,20 @@ a.arrow:before {
 		max-width: 100%;
 		/* Ensure it doesn't exceed parent */
 	}
+
+	/* Targets the custom radio circle */
+	label[for="permission_level_edit"]::before,
+	label[for="permission_level_view"]::before {
+		width: 18px !important;
+		height: 18px !important;
+		background-size: contain !important;
+	}
+
+	/* Adjusts the text position next to the smaller circle */
+	label[for="permission_level_edit"],
+	label[for="permission_level_view"] {
+		padding-left: 25px !important;
+	}
 }
 
 /* Feature Icons */
@@ -4231,7 +4249,7 @@ body.is-ie #wrapper>section>.content>section {
 form input {
 	width: 100%;
 	padding: 10px;
-	margin-bottom: 10px;
+	/* margin-bottom: 10px; */
 	border: 1px solid #ccc;
 	border-radius: 4px;
 }

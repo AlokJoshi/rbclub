@@ -1910,51 +1910,148 @@ app.post('/conventioncard', (req, res) => {
     const payload = req.body || {};
     try {
         console.log(Object.values(payload))
-        // we remove sharecardwithselect from the payload
-        const keys = Object.keys(payload).filter(k => k !== 'sharecardwithselect');
-        const stmt = db.prepare(`INSERT INTO convention_card_details (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`);
-        const result = stmt.run(...keys.map(k => payload[k]));
-        if (result.changes === 0) {
-            res.status(400).json({ success: false, message: 'The convention card could not be created' });
-            return;
-        }
-        // the convention card id returned is now used to create a record in
-        // the convention_card_shares table
-        const shareWith = payload.sharecardwithselect || [];
-        if (shareWith.length > 0) {
-            const shareStmt = db.prepare(`INSERT INTO convention_card_shares (card_id, shared_with) VALUES (?, ?)`);
-            for (const playerId of shareWith) {
-                shareStmt.run(result.lastInsertRowid, playerId);
+        
+        const playerid = payload.playerid;
+        const card_name = payload.card_name;
+        const permission_level = payload.permission_level;
+        const shareWith = payload.sharecardwithselect;
+        
+        // create a transaction to ensure all inserts succeed or fail together
+        const transaction = db.transaction((playerid,card_name,shareWith, permission_level) => {
+            
+            // we first add an entry in the convention_card table to get the card id
+            const cardStmt = db.prepare(`INSERT INTO convention_cards (created_by, card_name) VALUES (?, ?)`);
+            const cardResult = cardStmt.run(playerid, card_name);
+            if (cardResult.changes === 0) {
+                throw new Error('The convention card could not be created');
             }
-        }
-        res.json({ success: true, message: 'Convention card created successfully', id: result.lastInsertRowid });
+            const cardId = cardResult.lastInsertRowid;
+
+            // we add the card id to the payload so it can be used in the convention_card_details insert
+            payload.card_id = cardId;
+            // we remove sharecardwithselect and other non-detail keys from the payload
+            const keys = Object.keys(payload).filter(k => k !== 'sharecardwithselect' && k !== 'card_name' && k !== 'playerid' && k !== 'permission_level');
+
+            const stmt = db.prepare(`INSERT INTO convention_card_details (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`);
+            const result = stmt.run(...keys.map(k => payload[k]));
+            if (result.changes === 0) {
+                throw new Error('The convention card could not be created');
+            }
+
+            // the convention card id returned is now used to create a record in
+            // the convention_card_shares table
+            console.log('Share with:', shareWith);
+            if(shareWith){
+                const shareStmt = db.prepare(`INSERT INTO convention_card_shares (card_id, shared_with, permission_level) VALUES (?, ?, ?)`);
+                shareStmt.run(cardId, shareWith, permission_level);
+            }
+        })
+
+        transaction(playerid, card_name, shareWith, permission_level);
+
+        res.json({ success: true, message: 'Convention card created successfully' });
     } catch (err) {
         console.error('Error creating convention card:', err);
         res.status(500).json({ success: false, message: `Server error: ${err}` });
     }
 });
 
-app.put('/conventioncard', (req, res) => {
-    const payload = req.body || {};
-    const { id } = payload;
-    if (typeof id === 'undefined') {
-        return res.status(400).json({ success: false, message: 'id is required' });
+app.get('/conventioncard/:playerid', (req, res) => {
+    const { playerid } = req.params;
+    if (!playerid) {
+        return res.status(400).json({ success: false, message: 'playerid is required' });
     }
     try {
-        const keys = Object.keys(payload).filter(k => k !== 'id');
-        console.log('Object values:', Object.values(payload))
-        const stmt = db.prepare(`UPDATE convention_card_details SET ${keys.map(k => `${k}=?`).join(',')} WHERE id=?`);
-        const result = stmt.run(...keys.map(k => payload[k]), id);
-        if (result.changes === 0) {
-            res.status(400).json({ success: false, message: `The convention card could not be updated` });
+        // if playerid is 'all', fetch all convention cards, otherwise fetch by playerid
+        let stmt;
+        if (playerid === 'all') {
+            stmt = db.prepare(`SELECT CCD.partnershipnameinput,
+                CC.* from convention_card_details as CCD inner join convention_cards as CC
+                on CCD.card_id = CC.id order by CC.favorite desc`);
         } else {
-            res.status(200).json({ success: true, message: `The convention card was updated successfully` });
+            stmt = db.prepare(`SELECT CCD.partnershipnameinput,
+                CC.* from convention_card_details as CCD inner join convention_cards as CC
+                on CCD.card_id = CC.id WHERE CC.created_by = ?`);
         }
+        const conventionCard = playerid === 'all' ? stmt.all() : stmt.all(playerid);
+        res.json(conventionCard);
+    } catch (err) {
+        console.error('Error fetching convention card metadata:', err);
+        res.status(500).json({ success: false, message: `Server error: ${err}` });
+    }
+});
+
+app.put('/conventioncard', (req, res) => {
+    const payload = req.body || {};
+    try {
+        if (!payload.card_id) {
+            res.status(400).json({ success: false, message: 'card_id is required for updating a convention card' });
+            return;
+        }
+        const cardId = payload.card_id;
+        const card_name = payload.card_name;
+        const shareWith = payload.sharecardwithselect;
+        const permission_level = payload.permission_level;
+
+        // create a transaction to ensure all inserts succeed or fail together
+        const transaction = db.transaction((cardId,card_name,shareWith,permission_level) => {
+            const cardStmt = db.prepare(`UPDATE convention_cards SET card_name = ? WHERE id = ?`);
+            const cardResult = cardStmt.run(card_name, cardId);
+            if (cardResult.changes === 0) {
+                throw new Error('The convention card could not be updated');
+            }
+        
+            // we remove playerid, card_name, card_id and sharecardwithselect from the payload
+            const keys = Object.keys(payload).filter(k => k !== 'sharecardwithselect' && k !== 'card_name' && k !== 'playerid' && k !== 'card_id' && k !== 'permission_level');
+            console.log(`${keys.map(k => `${k} = ?`).join(',')}`)
+            console.log(`${[...keys.map(k => payload[k])]}`)
+            const stmt = db.prepare(`UPDATE convention_card_details SET ${keys.map(k => `${k} = ?`).join(',')} WHERE card_id = ?`);
+            const result = stmt.run(...keys.map(k => payload[k]), cardId);
+            if (result.changes === 0) {
+                throw new Error('The convention card details could not be updated');
+            }
+
+            // currently, we only handle sharing with one player at a time
+            // if shareWith is provided, we update the convention_card_shares table accordingly
+            console.log('Share with:', shareWith);
+            if(shareWith){
+                const shareStmt = db.prepare(`UPDATE convention_card_shares SET shared_with = ?, permission_level = ? WHERE card_id = ?`);
+                const result = shareStmt.run(shareWith, permission_level, cardId);
+                if (result.changes === 0) {
+                    throw new Error('The convention card share information could not be updated')
+                }
+            }
+
+        });
+
+        transaction(cardId, card_name, shareWith, permission_level);
+
+        res.json({ success: true, message: 'Convention card updated successfully' });
     } catch (err) {
         console.error('Error updating convention card:', err);
         res.status(500).json({ success: false, message: `Server error: ${err}` });
     }
 });
+
+app.get('/conventioncarddetails/:cardId', (req, res) => {
+    const cardId = req.params.cardId;
+    try {
+        const cardStmt = db.prepare(`SELECT CC.*,CCD.*,CCS.* FROM convention_cards CC inner join convention_card_details CCD 
+            ON CC.id = CCD.card_id left join convention_card_shares CCS ON CC.id = CCS.card_id WHERE CC.id = ?`);
+        const card = cardStmt.get(cardId);
+        if (!card) {
+            res.status(404).json({ success: false, message: 'Convention card not found' });
+            return;
+        }
+        const detailsStmt = db.prepare(`SELECT * FROM convention_card_details WHERE card_id = ?`);
+        const details = detailsStmt.all(cardId);
+        res.json({ ...card, details });
+    } catch (err) {
+        console.error('Error fetching convention card details:', err);
+        res.status(500).json({ success: false, message: `Server error: ${err}` });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });

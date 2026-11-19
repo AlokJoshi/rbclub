@@ -229,27 +229,27 @@ async function showAttendance(day) {
     el.setAttribute('tabindex', '-1');
     el.focus();
 
-    result.forEach((value,index) => {
-      console.log(index,value);
-        const tr = document.createElement('tr');
-        // append cells in the order the server returned them
-        Object.entries(value).forEach(([key,val]) => {
-          let td,imgSrc;
-          if (key === 'savedImagePath') {
-            if (val === null || val === '') {
-              imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
-            } else {
-              imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
-            }
-            td = document.createElement('td');
-            td.innerHTML = `<img src="${imgSrc}" alt="Director Image" style="width:50px;height:50px;border-radius:50%;">`;
-          }else{
-            td = document.createElement('td');
-            td.textContent = val == null ? '' : val;
+    result.forEach((value, index) => {
+      console.log(index, value);
+      const tr = document.createElement('tr');
+      // append cells in the order the server returned them
+      Object.entries(value).forEach(([key, val]) => {
+        let td, imgSrc;
+        if (key === 'savedImagePath') {
+          if (val === null || val === '') {
+            imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
+          } else {
+            imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
           }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
+          td = document.createElement('td');
+          td.innerHTML = `<img src="${imgSrc}" alt="Director Image" style="width:50px;height:50px;border-radius:50%;">`;
+        } else {
+          td = document.createElement('td');
+          td.textContent = val == null ? '' : val;
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     });
 
   } catch (err) {
@@ -1372,7 +1372,7 @@ async function PopulateBirthdaysTable(event) {
     tbody.innerHTML = '';
 
     const birthdays = result.birthdays
-    
+
     if (!Array.isArray(birthdays)) {
       console.error('Expected /birthdays to return an array, got:', birthdays);
       return;
@@ -1397,7 +1397,7 @@ async function PopulateBirthdaysTable(event) {
   } catch (err) {
     console.error('API error:', err);
   }
-} 
+}
 
 async function PopulateDirectorsTable() {
   try {
@@ -1417,27 +1417,27 @@ async function PopulateDirectorsTable() {
       return;
     }
 
-    result.forEach((value,index) => {
+    result.forEach((value, index) => {
       // console.log(index,value);
-        const tr = document.createElement('tr');
-        // append cells in the order the server returned them
-        Object.entries(value).forEach(([key,val]) => {
-          let td,imgSrc;
-          if (key === 'savedImagePath') {
-            if (val === null || val === '') {
-              imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
-            } else {
-              imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
-            }
-            td = document.createElement('td');
-            td.innerHTML = `<img src="${imgSrc}" alt="Director Image" style="width:50px;height:50px;border-radius:50%;">`;
-          }else{
-            td = document.createElement('td');
-            td.textContent = val == null ? '' : val;
+      const tr = document.createElement('tr');
+      // append cells in the order the server returned them
+      Object.entries(value).forEach(([key, val]) => {
+        let td, imgSrc;
+        if (key === 'savedImagePath') {
+          if (val === null || val === '') {
+            imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
+          } else {
+            imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
           }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
+          td = document.createElement('td');
+          td.innerHTML = `<img src="${imgSrc}" alt="Director Image" style="width:50px;height:50px;border-radius:50%;">`;
+        } else {
+          td = document.createElement('td');
+          td.textContent = val == null ? '' : val;
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     });
   } catch (err) {
     console.error('API error:', err);
@@ -1462,27 +1462,27 @@ async function PopulateOfficersTable() {
       return;
     }
 
-    result.forEach((value,index) => {
+    result.forEach((value, index) => {
       // console.log(index,value);
-        const tr = document.createElement('tr');
-        // append cells in the order the server returned them
-        Object.entries(value).forEach(([key,val]) => {
-          let td,imgSrc;
-          if (key === 'savedImagePath') {
-            if (val === null || val === '') {
-              imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
-            } else {
-              imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
-            }
-            td = document.createElement('td');
-            td.innerHTML = `<img src="${imgSrc}" alt="Officer Image" style="width:50px;height:50px;border-radius:50%;">`;
-          }else{
-            td = document.createElement('td');
-            td.textContent = val == null ? '' : val;
+      const tr = document.createElement('tr');
+      // append cells in the order the server returned them
+      Object.entries(value).forEach(([key, val]) => {
+        let td, imgSrc;
+        if (key === 'savedImagePath') {
+          if (val === null || val === '') {
+            imgSrc = `https://generative-placeholders.stefanbohacek.com/image?width=40&height=40&img=${index}`;
+          } else {
+            imgSrc = `https://rbcstorage.sfo3.cdn.digitaloceanspaces.com/${val}`;
           }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
+          td = document.createElement('td');
+          td.innerHTML = `<img src="${imgSrc}" alt="Officer Image" style="width:50px;height:50px;border-radius:50%;">`;
+        } else {
+          td = document.createElement('td');
+          td.textContent = val == null ? '' : val;
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     });
   } catch (err) {
     console.error('API error:', err);
@@ -1556,7 +1556,7 @@ async function PopulateAnnouncements(params) {
 
       iEdit.addEventListener('click', () => {
         const adminOrCreator = (isAdmin && securelogin) || ((userid === announcement.playerid) && securelogin);
-        if(!adminOrCreator) {
+        if (!adminOrCreator) {
           showCustomAlert('You must be securely logged in as Admin or as the creator of the announcement to update this announcement.', 10);
           return;
         }
@@ -1650,28 +1650,28 @@ async function updateAnnouncement() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(announcementData)
   })
-  .then(res => {
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  })
-  .then(result => {
-    if (result.success) {
-      showCustomAlert('Announcement updated successfully.', 2);
-      CancelAnnouncement();
-      PopulateAnnouncements();
-      // scroll the announcements into view
-      const announcementsTable = document.getElementById('announcementtable');
-      if (announcementsTable) {
-        announcementsTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(result => {
+      if (result.success) {
+        showCustomAlert('Announcement updated successfully.', 2);
+        CancelAnnouncement();
+        PopulateAnnouncements();
+        // scroll the announcements into view
+        const announcementsTable = document.getElementById('announcementtable');
+        if (announcementsTable) {
+          announcementsTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        showCustomAlert(`Error updating announcement. ${result.message}`, 5);
       }
-    } else {
-      showCustomAlert(`Error updating announcement. ${result.message}`, 5);
-    }
-  })
-  .catch(err => {
-    console.error('Error updating announcement:', err);
-    showCustomAlert(`Error updating announcement. ${err}`, 5);
-  });
+    })
+    .catch(err => {
+      console.error('Error updating announcement:', err);
+      showCustomAlert(`Error updating announcement. ${err}`, 5);
+    });
 }
 
 async function addAnnouncement() {
@@ -1702,29 +1702,29 @@ async function addAnnouncement() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(announcementData)
   })
-  .then(res => {
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  })
-  .then(result => {
-    if (result.success) {
-      showCustomAlert('Announcement added successfully.', 2);
-      PopulateAnnouncements();
-      //close the add/edit announcement form
-      CancelAnnouncement()
-      // scroll the announcements into view
-      const announcementsTable = document.getElementById('announcementtable');
-      if (announcementsTable) {
-        announcementsTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(result => {
+      if (result.success) {
+        showCustomAlert('Announcement added successfully.', 2);
+        PopulateAnnouncements();
+        //close the add/edit announcement form
+        CancelAnnouncement()
+        // scroll the announcements into view
+        const announcementsTable = document.getElementById('announcementtable');
+        if (announcementsTable) {
+          announcementsTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        showCustomAlert(`Error adding announcement. ${result.message}`, 5);
       }
-    } else {
-      showCustomAlert(`Error adding announcement. ${result.message}`, 5);
-    }
-  })
-  .catch(err => {
-    console.error('Error adding announcement:', err);
-    showCustomAlert(`Error adding announcement. ${err}`, 5);
-  });
+    })
+    .catch(err => {
+      console.error('Error adding announcement:', err);
+      showCustomAlert(`Error adding announcement. ${err}`, 5);
+    });
 
 }
 
@@ -2294,12 +2294,9 @@ async function displayconventioncardform(isNew) {
   const form = document.getElementById('convention_card_form');
   if (form) {
     form.style.display = 'block';
-    // clear all convention card fields
     // form.reset();
-    // recreate any dynamic fields if necessary
-
   }
-  const creatingNewConventionCardSpan = document.getElementById('creatingNewConventionCardspan');
+  const creatingNewConventionCardSpan = document.getElementById('creatingNewConventionCarddiv');
   if (creatingNewConventionCardSpan) {
     creatingNewConventionCardSpan.style.display = isNew ? 'block' : 'none';
   }
@@ -2307,6 +2304,30 @@ async function displayconventioncardform(isNew) {
   const editingConventionCarddiv = document.getElementById('editingConventionCarddiv');
   if (editingConventionCarddiv) {
     editingConventionCarddiv.style.display = isNew ? 'none' : 'block';
+    // populate the form with existing convention cards by this user
+    const res = await fetch(`/conventioncard/${userid}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const conventionCards = await res.json();
+    if (conventionCards && conventionCards.length > 0) {
+      const existingConventionCardSelectEl = document.getElementById('existingConventionCardSelect');
+      if (!existingConventionCardSelectEl) {
+        return;
+      }
+
+      // clear the existing options before populating with new ones
+      existingConventionCardSelectEl.innerHTML = '';
+      let option = document.createElement('option');
+      option.value = '';
+      option.textContent = 'Select an existing convention card';
+      existingConventionCardSelectEl.appendChild(option);
+
+      conventionCards.forEach(cc => {
+        option = document.createElement('option');
+        option.value = cc.id;
+        option.textContent = `Nm: ${cc.card_name.trim()} Prtship: ${cc.partnershipnameinput.trim()}`;
+        existingConventionCardSelectEl.appendChild(option);
+      });
+    }
   }
 
   // if isNew is true, we are creating a new convention card, otherwise we are editing an existing one
@@ -2320,6 +2341,8 @@ async function displayconventioncardform(isNew) {
     const res = await fetch(`/playerdata?sortcolumn=last&sortorder=asc`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rows = await res.json();
+
+    sharecardwithselectEl.innerHTML = '';
     const defaultOption = document.createElement('option');
     defaultOption.value = '';
     defaultOption.textContent = 'Select a player to share with';
@@ -2330,6 +2353,15 @@ async function displayconventioncardform(isNew) {
       option.textContent = `${player.first} ${player.last}`;
       sharecardwithselectEl.appendChild(option);
     });
+  }
+
+  const el = document.getElementById('convention_card_form');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.setAttribute('tabindex', '-1');
+    el.focus();
+  }else{
+    console.warn('Convention card form not found to scroll into view and focus.');
   }
 }
 
@@ -2344,13 +2376,20 @@ CC_form.addEventListener('submit', async (event) => {
 
   // 3. Convert FormData into a plain JavaScript object
   const payload = Object.fromEntries(formData.entries());
+  // add the current user's id to the payload
+  payload.playerid = userid;
 
-  const isNew = document.getElementById('creatingNewConventionCardspan').style.display === 'block';
-  const method = isNew ? 'POST' : 'PUT';
   try {
-    // 4. Send the fetch request (change method to 'PUT' to update)
+    // 4. Send the fetch request (method will be 'POST' for new, 'PUT' for update)
+    const isNew = document.getElementById('creatingNewConventionCarddiv').style.display === 'block';
+    const method = isNew ? 'POST' : 'PUT';
+
+    // if method is PUT we should add the card id to the payload
+    if (!isNew) {
+      payload.card_id = document.getElementById('existingConventionCardSelect').value;
+    }
     const response = await fetch('/conventioncard', {
-      method: method, // or 'PUT'
+      method: method,
       headers: {
         'Content-Type': 'application/json',
       },
@@ -2363,9 +2402,150 @@ CC_form.addEventListener('submit', async (event) => {
 
     const result = await response.json();
     console.log('Success:', result);
+
+    swal('Success', 'Convention card created/saved successfully', 'success');
+
   } catch (error) {
     console.error('Error submitting form:', error);
+    swal('Error', error.message, 'error');
   }
+});
+
+const existingConventionCardSelectEl = document.getElementById('existingConventionCardSelect');
+// Add the 'change' event listener
+existingConventionCardSelectEl.addEventListener('change', (event) => {
+  //Access the new value via event.target.value
+  const cardId = event.target.value;
+  // fetch the convention card details for the selected card id
+  fetch(`/conventioncarddetails/${cardId}`)
+    .then(response => response.json())
+    .then(data => {
+      console.log('Convention card details:', data);
+      try {
+        const form = document.getElementById('convention_card_form');
+        Object.entries(data).forEach(([key, value]) => {
+          const field = form.elements[key];
+          if (!field) return;
+
+          // Handle RadioNodeList (radio buttons or multiple checkboxes with the same name)
+          if (field instanceof RadioNodeList) {
+            field.forEach((input) => {
+              if (input.type === 'checkbox') {
+                input.checked = Array.isArray(value) ? value.includes(input.value) : Boolean(value);
+              } else {
+                input.checked = input.value === String(value);
+              }
+            });
+            return;
+          }
+
+          // Handle single checkbox
+          if (field.type === 'checkbox') {
+            field.checked = Boolean(value);
+          }
+          // Handle multi-select dropdowns
+          else if (field.type === 'select-multiple' && Array.isArray(value)) {
+            Array.from(field.options).forEach((option) => {
+              option.selected = value.includes(option.value);
+            });
+          }
+          // Handle standard inputs, textareas, and single selects
+          else {
+            field.value = value ?? '';
+          }
+        });
+
+        
+      } catch (error) {
+        swal('Error', error.message, 'error');
+      }
+    });
+});
+
+const templateConventionCardSelectEl = document.getElementById('templateConventionCardSelect');
+templateConventionCardSelectEl.addEventListener('change', toggleTemplateConventionCardSelect);
+
+async function toggleTemplateConventionCardSelect() {
+  const templateValue = templateConventionCardSelectEl.value;
+  const existingConventionCardSelectForTemplateEl = document.getElementById('existingConventionCardSelectForTemplate');
+  if (templateValue === 'yes') {
+    existingConventionCardSelectForTemplateEl.style.display = 'block';
+    // populate the form with existing convention cards by this all users
+    const res = await fetch(`/conventioncard/all`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const conventionCards = await res.json();
+    if (conventionCards && conventionCards.length > 0) {
+      const existingConventionCardSelectForTemplateEl = document.getElementById('existingConventionCardSelectForTemplate');
+      if (!existingConventionCardSelectForTemplateEl) {
+        return;
+      }
+
+      existingConventionCardSelectForTemplateEl.innerHTML = '';
+      let option = document.createElement('option');
+      option.value = '';
+      option.textContent = 'Select a Convention Card to use as template';
+      existingConventionCardSelectForTemplateEl.appendChild(option);
+      conventionCards.forEach(cc => {
+        const option = document.createElement('option');
+        option.value = cc.id;
+        option.textContent = `Nm: ${cc.card_name.trim()} Prtship: ${cc.partnershipnameinput.trim()}`;
+        existingConventionCardSelectForTemplateEl.appendChild(option);
+      });
+    }
+  } else {
+    existingConventionCardSelectForTemplateEl.style.display = 'none';
+  }
+}
+
+const existingConventionCardSelectForTemplateEl = document.getElementById('existingConventionCardSelectForTemplate');
+// Add the 'change' event listener
+existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => {
+  //Access the new value via event.target.value
+  const cardId = event.target.value;
+  // fetch the convention card details for the selected card id
+  fetch(`/conventioncarddetails/${cardId}`)
+    .then(response => response.json())
+    .then(data => {
+      console.log('Convention card details:', data);
+      try {
+        const form = document.getElementById('convention_card_form');
+        Object.entries(data).forEach(([key, value]) => {
+          const field = form.elements[key];
+          if (!field) return;
+
+          // Handle RadioNodeList (radio buttons or multiple checkboxes with the same name)
+          if (field instanceof RadioNodeList) {
+            field.forEach((input) => {
+              if (input.type === 'checkbox') {
+                input.checked = Array.isArray(value) ? value.includes(input.value) : Boolean(value);
+              } else {
+                input.checked = input.value === String(value);
+              }
+            });
+            return;
+          }
+
+          // Handle single checkbox
+          if (field.type === 'checkbox') {
+            field.checked = Boolean(value);
+          }
+          // Handle multi-select dropdowns
+          else if (field.type === 'select-multiple' && Array.isArray(value)) {
+            Array.from(field.options).forEach((option) => {
+              option.selected = value.includes(option.value);
+            });
+          }
+          // Handle standard inputs, textareas, and single selects
+          else {
+            field.value = value ?? '';
+          }
+        });
+
+        
+      } catch (error) {
+        swal('Error', error.message, 'error');
+      }
+    });
 });
 
 window.addEventListener('DOMContentLoaded', decide)
