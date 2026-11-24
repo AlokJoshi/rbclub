@@ -357,14 +357,14 @@ async function addCelebration() {
       showCustomAlert('Celebration added successfully. You can add more pictures by selecting this celebration from the drop-down and uploading images.', 5);
       populateCelebrations()
       //close the celebration creation modal
-      closeCelbrationModal();
+      closeCelebrationModal();
     } else {
       showCustomAlert(`Failed to add celebration: ${result.message}`, 5);
     }
   }
 }
 
-function closeCelbrationModal() {
+function closeCelebrationModal() {
   const modal = document.getElementById('addcelebrationmodal');
   if (modal) {
     modal.style.display = 'none';
@@ -2290,12 +2290,46 @@ function createblog() {
   window.open('/blogs');
 }
 
-async function displayconventioncardform(isNew) {
+async function populateExistingConventionCardsInSelect(userid) {
+  const existingConventionCardSelectEl = document.getElementById('existingConventionCardSelect');
+  if (!existingConventionCardSelectEl) return;
+
+  const res = await fetch(`/conventioncard/${userid}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const conventionCards = await res.json();
+  existingConventionCardSelectEl.innerHTML = '';
+  let option = document.createElement('option');
+  option.value = '';
+  option.textContent = 'Select an existing convention card';
+  existingConventionCardSelectEl.appendChild(option);
+
+  conventionCards.forEach(cc => {
+    option = document.createElement('option');
+    option.value = cc.id;
+    //no permission level is same as view permission level
+    option.dataset.permissionLevel = cc.permission_level ? cc.permission_level : 'view';
+    const cardName = cc.card_name.trim() ? cc.card_name.trim() : 'No Name';
+    const partnership = cc.partnershipnameinput.trim() ? cc.partnershipnameinput.trim() : 'No Partnership';
+    option.textContent = `Nm: ${cardName} Prtship: ${partnership}`;
+    existingConventionCardSelectEl.appendChild(option);
+  });
+}
+
+async function displayconventioncardform(isNew,useTemplate) {
+  const conventionCardModal = document.getElementById('conventioncardmodal');
+  if (conventionCardModal) {
+    conventionCardModal.style.display = 'block';
+  }
   const form = document.getElementById('convention_card_form');
   if (form) {
     form.style.display = 'block';
-    // form.reset();
+    setConventionCardReadOnly(false);
+    if (isNew) {
+      form.reset();
+      resetLeadConventionSelections(form);
+    }
   }
+  toggleTemplateConventionCardSelect(useTemplate);
   const creatingNewConventionCardSpan = document.getElementById('creatingNewConventionCarddiv');
   if (creatingNewConventionCardSpan) {
     creatingNewConventionCardSpan.style.display = isNew ? 'block' : 'none';
@@ -2305,77 +2339,222 @@ async function displayconventioncardform(isNew) {
   if (editingConventionCarddiv) {
     editingConventionCarddiv.style.display = isNew ? 'none' : 'block';
     // populate the form with existing convention cards by this user
-    const res = await fetch(`/conventioncard/${userid}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const conventionCards = await res.json();
-    if (conventionCards && conventionCards.length > 0) {
-      const existingConventionCardSelectEl = document.getElementById('existingConventionCardSelect');
-      if (!existingConventionCardSelectEl) {
-        return;
-      }
-
-      // clear the existing options before populating with new ones
-      existingConventionCardSelectEl.innerHTML = '';
-      let option = document.createElement('option');
-      option.value = '';
-      option.textContent = 'Select an existing convention card';
-      existingConventionCardSelectEl.appendChild(option);
-
-      conventionCards.forEach(cc => {
-        option = document.createElement('option');
-        option.value = cc.id;
-        option.textContent = `Nm: ${cc.card_name.trim()} Prtship: ${cc.partnershipnameinput.trim()}`;
-        existingConventionCardSelectEl.appendChild(option);
+    await populateExistingConventionCardsInSelect(userid);
+    // if isNew is true, we are creating a new convention card, otherwise we are editing an existing one
+    // we want to populate the form with existing player names to share with
+    const sharecardwithselectEl = document.getElementById('sharecardwithselect');
+    if (sharecardwithselectEl) {
+      // populate the select element with existing player names
+      sharecardwithselectEl.innerHTML = '';
+      
+      // const res = await fetch(`/playerdata?sortcolumn=${document.getElementById('playertable').dataset.sortcolumn}&sortorder=${document.getElementById('playertable').dataset.sortorder}`);
+      const res = await fetch(`/playerdata?sortcolumn=last&sortorder=asc`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      
+      sharecardwithselectEl.innerHTML = '';
+      const defaultOption = document.createElement('option');
+      defaultOption.value = '';
+      defaultOption.textContent = 'Select a player to share with';
+      sharecardwithselectEl.appendChild(defaultOption);
+      rows.forEach(player => {
+        const option = document.createElement('option');
+        option.value = player.id;
+        option.textContent = `${player.first} ${player.last}`;
+        sharecardwithselectEl.appendChild(option);
       });
     }
-  }
-
-  // if isNew is true, we are creating a new convention card, otherwise we are editing an existing one
-  // we want to populate the form with existing player names to share with
-  const sharecardwithselectEl = document.getElementById('sharecardwithselect');
-  if (sharecardwithselectEl) {
-    // populate the select element with existing player names
-    sharecardwithselectEl.innerHTML = '';
-
-    // const res = await fetch(`/playerdata?sortcolumn=${document.getElementById('playertable').dataset.sortcolumn}&sortorder=${document.getElementById('playertable').dataset.sortorder}`);
-    const res = await fetch(`/playerdata?sortcolumn=last&sortorder=asc`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = await res.json();
-
-    sharecardwithselectEl.innerHTML = '';
-    const defaultOption = document.createElement('option');
-    defaultOption.value = '';
-    defaultOption.textContent = 'Select a player to share with';
-    sharecardwithselectEl.appendChild(defaultOption);
-    rows.forEach(player => {
-      const option = document.createElement('option');
-      option.value = player.id;
-      option.textContent = `${player.first} ${player.last}`;
-      sharecardwithselectEl.appendChild(option);
-    });
-  }
-
-  const el = document.getElementById('convention_card_form');
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.setAttribute('tabindex', '-1');
-    el.focus();
-  }else{
-    console.warn('Convention card form not found to scroll into view and focus.');
+    
+    const el = document.getElementById('convention_card_form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.setAttribute('tabindex', '-1');
+      el.focus();
+    }else{
+      console.warn('Convention card form not found to scroll into view and focus.');
+    }
   }
 }
 
 const CC_form = document.getElementById('convention_card_form');
+const LEAD_VALUE_SELECTOR = 'span[id^="lvs_"], span[id^="lvn_"]';
+let isConventionCardReadOnly = false;
+
+function isBoldElement(el) {
+  return Number.parseInt(window.getComputedStyle(el).fontWeight, 10) >= 600;
+}
+
+function setLeadSelection(el, isSelected) {
+  const selected = Boolean(isSelected);
+  el.dataset.selected = selected ? '1' : '0';
+  el.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  el.classList.toggle('lead-circled', selected && !isBoldElement(el));
+}
+
+function setConventionCardReadOnly(readOnly) {
+  isConventionCardReadOnly = Boolean(readOnly);
+  CC_form.dataset.readOnly = isConventionCardReadOnly ? '1' : '0';
+  const viewOnlyLabel = document.getElementById('conventionCardViewOnlyLabel');
+  if (viewOnlyLabel) {
+    viewOnlyLabel.style.display = isConventionCardReadOnly ? 'inline-block' : 'none';
+  }
+
+  const detailsEl = document.getElementById('conventionCardDetails');
+  if (!detailsEl) return;
+
+  detailsEl.querySelectorAll('input, select, textarea, button').forEach((el) => {
+    if (el.id === 'cancelConventionCardBtn') {
+      el.disabled = false;
+      return;
+    }
+    el.disabled = isConventionCardReadOnly;
+  });
+
+  detailsEl.querySelectorAll(LEAD_VALUE_SELECTOR).forEach((el) => {
+    el.setAttribute('aria-disabled', isConventionCardReadOnly ? 'true' : 'false');
+    el.setAttribute('tabindex', isConventionCardReadOnly ? '-1' : '0');
+    el.classList.toggle('lead-readonly', isConventionCardReadOnly);
+  });
+}
+
+function resetLeadConventionSelections(form) {
+  form.querySelectorAll(LEAD_VALUE_SELECTOR).forEach((el) => setLeadSelection(el, false));
+}
+
+function initializeLeadConventionSelectors(form) {
+  form.querySelectorAll(LEAD_VALUE_SELECTOR).forEach((el) => {
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', `Toggle ${el.id}`);
+    setLeadSelection(el, false);
+
+    el.addEventListener('click', () => {
+      if (isConventionCardReadOnly) return;
+      setLeadSelection(el, el.dataset.selected !== '1');
+    });
+
+    el.addEventListener('keydown', (event) => {
+      if (isConventionCardReadOnly) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setLeadSelection(el, el.dataset.selected !== '1');
+      }
+    });
+  });
+}
+
+function serializeConventionCardForm(form) {
+  const payload = {};
+
+  Array.from(form.elements).forEach((el) => {
+    if (!el.name || el.disabled) return;
+
+    if (el.type === 'checkbox') {
+      payload[el.name] = el.checked===true?1:0;
+      return;
+    }
+
+    if (el.type === 'radio') {
+      if (!(el.name in payload)) {
+        payload[el.name] = null;
+      }
+      if (el.checked) {
+        payload[el.name] = el.value;
+      }
+      return;
+    }
+
+    payload[el.name] = el.value ?? '';
+  });
+
+  form.querySelectorAll(LEAD_VALUE_SELECTOR).forEach((el) => {
+    // payload[el.id] = el.dataset.selected === '1';
+    payload[el.id] = el.dataset.selected;
+  });
+
+  return payload;
+}
+
+function toBool(value) {
+  return value === true || value === 1 || value === '1' || value === 'true';
+}
+
+function applyConventionCardDataToForm(form, data) {
+  console.log(data)
+
+  resetLeadConventionSelections(form);
+  // Show the convention card details section
+  document.getElementById('conventionCardDetails').style.display = 'block';
+
+  Object.entries(data).forEach(([key, value]) => {
+    if (key.startsWith('lvs_') || key.startsWith('lvn_')) {
+      const leadEl = form.querySelector(`#${CSS.escape(key)}`);
+      if (leadEl) {
+        setLeadSelection(leadEl, toBool(value));
+      }
+      return;
+    }
+
+    const field = form.elements[key];
+    if (!field) return;
+
+    // Handle RadioNodeList (radio buttons or multiple checkboxes with the same name)
+    if (field instanceof RadioNodeList) {
+      Array.from(field).forEach((input) => {
+        if (input.type === 'checkbox') {
+          input.checked = Array.isArray(value) ? value.includes(input.value) : toBool(value);
+        } else {
+          input.checked = input.value === String(value);
+        }
+      });
+      return;
+    }
+
+    // Handle single checkbox
+    if (field.type === 'checkbox') {
+      field.checked = toBool(value);
+    }
+    // Handle multi-select dropdowns
+    else if (field.type === 'select-multiple' && Array.isArray(value)) {
+      Array.from(field.options).forEach((option) => {
+        option.selected = value.includes(option.value);
+      });
+    }
+
+    // Handle standard inputs, textareas, and single selects
+    else {
+      field.value = value ?? '';
+    }
+  });
+
+  //handle shared_with separately since what is stored in the payload 
+  //is the player id
+  
+  const sharedWithPlayerId = data.shared_with ?? null;
+  if (sharedWithPlayerId) {
+    const shareWithSelectEl = form.querySelector('#sharecardwithselect');
+    console.log('Shared with player ID:', sharedWithPlayerId);
+    if (shareWithSelectEl) {
+      Array.from(shareWithSelectEl.options).forEach((option) => {
+        option.selected = option.value === String(sharedWithPlayerId);
+      });
+    }
+  }
+}
+
+initializeLeadConventionSelectors(CC_form);
 
 CC_form.addEventListener('submit', async (event) => {
   // 1. Stop the browser from reloading the page
   event.preventDefault();
 
-  // 2. Gather all inputs with a 'name' attribute
-  const formData = new FormData(CC_form);
+  if (CC_form.dataset.readOnly === '1') {
+    showCustomAlert('You only have view permission for this convention card.');
+    return;
+  }
 
-  // 3. Convert FormData into a plain JavaScript object
-  const payload = Object.fromEntries(formData.entries());
+  // 2. Gather all inputs with a 'name' attribute
+  const payload = serializeConventionCardForm(CC_form);
   // add the current user's id to the payload
   payload.playerid = userid;
 
@@ -2403,6 +2582,16 @@ CC_form.addEventListener('submit', async (event) => {
     const result = await response.json();
     console.log('Success:', result);
 
+    // refresh the existing convention card select element to reflect the newly created/updated card
+    // const existingConventionCardSelectEl = document.getElementById('existingConventionCardSelect');
+    // if (existingConventionCardSelectEl) {
+    //   const option = document.createElement('option');
+    //   option.value = result.card_id;
+    //   option.textContent = result.card_name;
+    //   existingConventionCardSelectEl.appendChild(option);
+    // }
+    populateExistingConventionCardsInSelect(userid);
+
     swal('Success', 'Convention card created/saved successfully', 'success');
 
   } catch (error) {
@@ -2416,6 +2605,8 @@ const existingConventionCardSelectEl = document.getElementById('existingConventi
 existingConventionCardSelectEl.addEventListener('change', (event) => {
   //Access the new value via event.target.value
   const cardId = event.target.value;
+  const permissionLevel = event.target.selectedOptions?.[0]?.dataset?.permissionLevel || '';
+  setConventionCardReadOnly(permissionLevel === 'view');
   // fetch the convention card details for the selected card id
   fetch(`/conventioncarddetails/${cardId}`)
     .then(response => response.json())
@@ -2423,37 +2614,7 @@ existingConventionCardSelectEl.addEventListener('change', (event) => {
       console.log('Convention card details:', data);
       try {
         const form = document.getElementById('convention_card_form');
-        Object.entries(data).forEach(([key, value]) => {
-          const field = form.elements[key];
-          if (!field) return;
-
-          // Handle RadioNodeList (radio buttons or multiple checkboxes with the same name)
-          if (field instanceof RadioNodeList) {
-            field.forEach((input) => {
-              if (input.type === 'checkbox') {
-                input.checked = Array.isArray(value) ? value.includes(input.value) : Boolean(value);
-              } else {
-                input.checked = input.value === String(value);
-              }
-            });
-            return;
-          }
-
-          // Handle single checkbox
-          if (field.type === 'checkbox') {
-            field.checked = Boolean(value);
-          }
-          // Handle multi-select dropdowns
-          else if (field.type === 'select-multiple' && Array.isArray(value)) {
-            Array.from(field.options).forEach((option) => {
-              option.selected = value.includes(option.value);
-            });
-          }
-          // Handle standard inputs, textareas, and single selects
-          else {
-            field.value = value ?? '';
-          }
-        });
+        applyConventionCardDataToForm(form, data);
 
         
       } catch (error) {
@@ -2462,13 +2623,13 @@ existingConventionCardSelectEl.addEventListener('change', (event) => {
     });
 });
 
-const templateConventionCardSelectEl = document.getElementById('templateConventionCardSelect');
-templateConventionCardSelectEl.addEventListener('change', toggleTemplateConventionCardSelect);
+// const templateConventionCardSelectEl = document.getElementById('templateConventionCardSelect');
+// templateConventionCardSelectEl.addEventListener('change', toggleTemplateConventionCardSelect);
 
-async function toggleTemplateConventionCardSelect() {
-  const templateValue = templateConventionCardSelectEl.value;
+async function toggleTemplateConventionCardSelect(useTemplate) {
+  // const templateValue = templateConventionCardSelectEl.value;
   const existingConventionCardSelectForTemplateEl = document.getElementById('existingConventionCardSelectForTemplate');
-  if (templateValue === 'yes') {
+  if (useTemplate) {
     existingConventionCardSelectForTemplateEl.style.display = 'block';
     // populate the form with existing convention cards by this all users
     const res = await fetch(`/conventioncard/all`);
@@ -2494,6 +2655,14 @@ async function toggleTemplateConventionCardSelect() {
     }
   } else {
     existingConventionCardSelectForTemplateEl.style.display = 'none';
+    //clear the convention card form
+    const form = document.getElementById('convention_card_form');
+    if (form) {
+      form.reset();
+      resetLeadConventionSelections(form);
+    }
+    // Show the convention card details section
+    document.getElementById('conventionCardDetails').style.display = 'block';
   }
 }
 
@@ -2509,37 +2678,7 @@ existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => 
       console.log('Convention card details:', data);
       try {
         const form = document.getElementById('convention_card_form');
-        Object.entries(data).forEach(([key, value]) => {
-          const field = form.elements[key];
-          if (!field) return;
-
-          // Handle RadioNodeList (radio buttons or multiple checkboxes with the same name)
-          if (field instanceof RadioNodeList) {
-            field.forEach((input) => {
-              if (input.type === 'checkbox') {
-                input.checked = Array.isArray(value) ? value.includes(input.value) : Boolean(value);
-              } else {
-                input.checked = input.value === String(value);
-              }
-            });
-            return;
-          }
-
-          // Handle single checkbox
-          if (field.type === 'checkbox') {
-            field.checked = Boolean(value);
-          }
-          // Handle multi-select dropdowns
-          else if (field.type === 'select-multiple' && Array.isArray(value)) {
-            Array.from(field.options).forEach((option) => {
-              option.selected = value.includes(option.value);
-            });
-          }
-          // Handle standard inputs, textareas, and single selects
-          else {
-            field.value = value ?? '';
-          }
-        });
+        applyConventionCardDataToForm(form, data);
 
         
       } catch (error) {
@@ -2547,6 +2686,20 @@ existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => 
       }
     });
 });
+
+document.getElementById('cancelConventionCardBtn').addEventListener('click', async () => {
+  await closeconventioncardmodal();
+});
+
+async function closeconventioncardmodal() {
+  // inform the user that the convention card changes if any will not be saved
+  // and allow the user to cancel the operation if they choose to.
+  const confirmDeletion = await showCustomYesNo('Are you sure you want to cancel? Any changes to the convention card will not be saved.') 
+  if (!confirmDeletion) {
+    return
+  }
+  document.getElementById('conventioncardmodal').style.display = 'none';
+}
 
 window.addEventListener('DOMContentLoaded', decide)
 

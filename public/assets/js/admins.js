@@ -14,48 +14,49 @@ function displayaddnewplayerform() {
   addnewplayermodal.style.display = 'block'
 }
 
-function displaydefaultlogincredentialsform() {
-  if (!isAdmin || !securelogin) {
-    showCustomAlert('You must be securely logged in as Admin to view default login credentials.', 10);
-    return;
-  }
-  const defaultlogincredentials = document.getElementById('defaultlogincredentials')
-  const dlc_name = document.getElementById('dlc_name')
-  dlc_name.value = ''
-  const defaultlogincredentialsresult = document.getElementById('defaultlogincredentialsresult')
-  defaultlogincredentialsresult.innerText = ''
-  defaultlogincredentials.style.display = 'block'
-}
+// function displaydefaultlogincredentialsform() {
+//   if (!isAdmin || !securelogin) {
+//     showCustomAlert('You must be securely logged in as Admin to view default login credentials.', 10);
+//     return;
+//   }
+//   const defaultlogincredentials = document.getElementById('defaultlogincredentials')
+//   const dlc_name = document.getElementById('dlc_name')
+//   dlc_name.value = ''
+//   const defaultlogincredentialsresult = document.getElementById('defaultlogincredentialsresult')
+//   defaultlogincredentialsresult.innerText = ''
+//   defaultlogincredentials.style.display = 'block'
+// }
 
-function closedefaultlogincredentialsform() {
-  const defaultlogincredentials = document.getElementById('defaultlogincredentials')
-  defaultlogincredentials.style.display = 'none'
-}
+// function closedefaultlogincredentialsform() {
+//   const defaultlogincredentials = document.getElementById('defaultlogincredentials')
+//   defaultlogincredentials.style.display = 'none'
+// }
 
-async function GetDefaultLoginCredentials() {
-  try {
-    console.log('Fetching default login credentials');
-    const fullname = document.getElementById('dlc_name').value;
-    const first = fullname.split(' ')[0];
-    const last = fullname.split(' ').slice(1).join(' ');
-    const res = await fetch(`/getdefaultlogincredentials`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ first, last })
-    });
+// async function GetDefaultLoginCredentials() {
+//   try {
+//     console.log('Fetching default login credentials');
+//     const fullname = document.getElementById('dlc_name').value;
+//     const first = fullname.split(' ')[0];
+//     const last = fullname.split(' ').slice(1).join(' ');
+//     const res = await fetch(`/getdefaultlogincredentials`, {
+//       method: 'PUT',
+//       headers: {
+//         'Content-Type': 'application/json'
+//       },
+//       body: JSON.stringify({ first, last })
+//     });
 
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const result = await res.json();
-    console.log(result);
-    const defaultlogincredentialsresult = document.getElementById('defaultlogincredentialsresult')
-    defaultlogincredentialsresult.innerText = `Default Username: ${result.username}, Password: ${result.password}`
-  } catch (err) {
-    console.error('Error fetching default login credentials:', err);
-    showCustomAlert(`Error fetching default login credentials: ${err.message}`, 5);
-  }
-}
+//     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+//     const result = await res.json();
+//     console.log(result);
+//     const defaultlogincredentialsresult = document.getElementById('defaultlogincredentialsresult')
+//     defaultlogincredentialsresult.innerText = `Default Username: ${result.username}, Password: ${result.password}`
+//   } catch (err) {
+//     console.error('Error fetching default login credentials:', err);
+//     showCustomAlert(`Error fetching default login credentials: ${err.message}`, 5);
+//   }
+// }
+
 async function SubmitNewPlayer() {
   try {
     // console.log('Adding new player first and last names only');

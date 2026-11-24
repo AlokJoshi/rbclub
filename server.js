@@ -684,27 +684,6 @@ app.get('/attendance/:day', async (req, res) => {
         res.status(500).json({ error: 'Internal server error' });
     }
 });
-app.put('/getdefaultlogincredentials', async (req, res) => {
-    const { first, last } = req.body || {};
-    if (typeof first !== 'string' || typeof last !== 'string' || !first.trim() || !last.trim()) {
-        return res.status(400).json({ error: 'First and last name are required' });
-    }
-    try {
-        const stmt = db.prepare('SELECT id FROM player WHERE first = ? AND last = ?;');
-        const result = stmt.get(first, last);
-        if (result) {
-            const id = result.id;
-            const password = first.trim().toLowerCase() + id.toString();
-            const username = first.trim().toLowerCase() + last.trim().toLowerCase().charAt(0);
-            res.json({ success: true, username, password });
-        } else {
-            res.status(404).json({ error: 'User not found' });
-        }
-    } catch (err) {
-        console.error('Error fetching default login credentials:', err);
-        res.status(500).json({ error: 'Internal server error' });
-    }
-});
 
 // Accept multipart/form-data with optional file field 'playerImage' for updates
 app.put('/playerdata/:id', (req, res) => {
@@ -1969,11 +1948,11 @@ app.get('/conventioncard/:playerid', (req, res) => {
                 CC.* from convention_card_details as CCD inner join convention_cards as CC
                 on CCD.card_id = CC.id order by CC.favorite desc`);
         } else {
-            stmt = db.prepare(`SELECT CCD.partnershipnameinput,
-                CC.* from convention_card_details as CCD inner join convention_cards as CC
-                on CCD.card_id = CC.id WHERE CC.created_by = ?`);
+            stmt = db.prepare(`SELECT CCD.partnershipnameinput,CCS.permission_level, CC.* from convention_card_details as CCD 
+                inner join convention_cards as CC on CCD.card_id = CC.id left outer join convention_card_shares as CCS 
+                on CC.id = CCS.card_id WHERE CC.created_by = ? or CCS.shared_with = ?`);
         }
-        const conventionCard = playerid === 'all' ? stmt.all() : stmt.all(playerid);
+        const conventionCard = playerid === 'all' ? stmt.all() : stmt.all(playerid, playerid);
         res.json(conventionCard);
     } catch (err) {
         console.error('Error fetching convention card metadata:', err);

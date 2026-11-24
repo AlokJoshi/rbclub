@@ -263,6 +263,32 @@ input[type="text"].card {
 	padding-left: 5px;
 }
 
+.lead-circled {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.15em;
+	/* height: 1.15em; */
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	line-height: 1;
+}
+
+.lead-readonly {
+	cursor: default;
+}
+
+.view-only-badge {
+	margin-left: 8px;
+	padding: 2px 8px;
+	border: 1px solid #8a6d3b;
+	border-radius: 999px;
+	background-color: #fff3cd;
+	color: #8a6d3b;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
 .card_2_columns {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -4236,6 +4262,9 @@ body.is-ie #wrapper>section>.content>section {
 	font-size: 28px;
 	font-weight: bold;
 	cursor: pointer;
+	/* position: absolute;
+	top: -17px;
+	right: 10px; */
 }
 
 .close:hover,

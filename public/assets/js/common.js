@@ -26,10 +26,14 @@ async function showCustomYesNo(message) {
     buttons: {
       confirm: {
         text: 'Yes',
+        value: true,
+        visible: true,
         className: 'custom-confirm-button'
       },
       cancel: {
         text: 'No',
+        value: false,
+        visible: true,
         className: 'custom-confirm-button'
       }
     }
