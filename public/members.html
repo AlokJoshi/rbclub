@@ -558,9 +558,10 @@
 				<button type="button" id="editupdateconventioncardbtn" style="width:100%;padding:0px" class="button primary"
 					onclick="displayconventioncardform(false)">
 					Edit/Update/Delete Convention Card</button>
-				<button type="button" id="createnewconventioncardbtnfromtemplate" style="width:100%;padding:0px" class="button primary"
-					onclick="displayconventioncardform(true,true)">Create Convention Card from Template</button>
-				
+				<button type="button" id="createnewconventioncardbtnfromtemplate" style="width:100%;padding:0px"
+					class="button primary" onclick="displayconventioncardform(true,true)">Create Convention Card from
+					Template</button>
+
 			</header>
 			<!-- Originally we had the convention card form here -->
 			<div class="content">
@@ -578,7 +579,8 @@
 	<!-- The modal for convention card 	-->
 	<div id="conventioncardmodal" class="modal" style="background-color: rgba(255,255,255,1.0);overflow:auto;">
 		<div>
-			<span class="close" style="position:absolute;top:-17px;right:10px;" onclick="closeconventioncardmodal()">&times;</span>
+			<span class="close" style="position:absolute;top:-17px;right:10px;"
+				onclick="closeconventioncardmodal()">&times;</span>
 		</div>
 		<div class="modal-content">
 			<form id="convention_card_form" class="content" style="display:none;">
@@ -599,12 +601,12 @@
 					</select>
 				</div>
 				<div id="conventionCardDetails" style="display:none;">
-					<div style="display:flex;gap:10px; align-items:center;">
-						<span>NAMES</span>
-						<input type="text" class="card" style="margin-bottom:0px;" id="partnershipnameinput"
-							name="partnershipnameinput" placeholder="ABC and XYZ" autocomplete="off">
-					</div>
-					<div class="cardgroup">
+					<div class="cardgroup" grid-area="cc_right">
+						<div style="display:flex;gap:10px; align-items:center;">
+							<span>NAMES</span>
+							<input type="text" class="card" style="margin-bottom:0px;" id="partnershipnameinput"
+								name="partnershipnameinput" placeholder="ABC and XYZ" autocomplete="off">
+						</div>
 
 						<div
 							style="display:grid;grid-template-columns:auto 1fr;gap:10px; align-items:center;border-top:2px solid #333;">
@@ -612,41 +614,35 @@
 							<input type="text" class="card" id="generalapproach" name="generalapproach" autocomplete="off"
 								placeholder="SAYC, ACOL, Other" />
 						</div>
-						<div id="twooverone" style="display:flex;flex-direction:column">
-							<span style="font-weight:bold;">Two Over One:</span>
-							<div style="display:flex;justify-content: space-between;"> <!--holds rest of the items -->
-								<div>
-									<span>Game Forcing</span>
-									<input type="checkbox" class="card" id="gameforcing" name="gameforcing" />
-								</div>
-								<div>
-									<span>Not Game Forcing if Suit Rebid</span>
-									<input type="checkbox" class="card" id="gameforcingexcept" name="gameforcingexcept" />
-								</div>
-							</div>
+						<div id="twooverone" style="display:flex;flex-direction:row">
+							<span style="font-weight:bold;">Two/One:</span><span>Gm Forcing</span>
+							<input type="checkbox" class="card" id="gameforcing" name="gameforcing" />
+							<span>Not Gm Forcing if Suit Rebid</span>
+							<input type="checkbox" class="card" id="gameforcingexcept" name="gameforcingexcept" />
 						</div>
-						<div id="verylight" style="display:flex;justify-content:space-between;align-items:center;">
+						<div id="verylight" style="display:flex;flex-direction:row;">
 							<span style="font-weight:bold;">Very Light:</span>
-							<div style="display:flex;flex-direction: column;">
 								<span>Opening</span>
 								<input type="checkbox" class="card" id="vlopening" name="vlopening" />
-							</div>
-							<div style="display:flex;flex-direction: column;">
 								<span>3rd Hand</span>
 								<input type="checkbox" class="card" id="thirdhand" name="thirdhand" />
-							</div>
-							<div style="display:flex;flex-direction: column;">
 								<span>Overcalls</span>
 								<input type="checkbox" class="card" id="overcalls" name="overcalls" />
-							</div>
-							<div style="display:flex;flex-direction: column;">
 								<span>Preempts</span>
 								<input type="checkbox" class="card" id="preempts" name="preempts" />
-							</div>
 						</div>
-						<div id="forcingopening" class="card_1_line">
-							<span>FORCING OPENING:</span>
-							<div> <!--holds rest of the items -->
+						<div id="forcingopening" style="display:flex;flex-direction:row;">
+							<span style="font-weight:bold;">FORCING OPENING:</span>
+									<span class="alertable">1<img src="images/gallery/suits/club.png" style="width:10px" alt=""></span>
+									<input type="checkbox" class="card alertable" id="oneclub" name="oneclub" />
+									<span>2<img src="images/gallery/suits/club.png" style="width:10px" alt=""></span>
+									<input type="checkbox" class="card" id="twoclub" name="twoclub" />
+									<span class="alertable">Natural 2 Bids</span>
+									<input type="checkbox" class="card alertable" id="natural2bids" name="natural2bids" />
+									<span class="alertable">Other</span>
+									<input type="checkbox" class="card alertable" id="otherforcingopening" name="otherforcingopening" />
+							<!-- <span>FORCING OPENING:</span>
+							<div> 
 								<div>
 									<span class="alertable">1<img src="images/gallery/suits/club.png" style="width:10px" alt=""></span>
 									<input type="checkbox" class="card alertable" id="oneclub" name="oneclub" />
@@ -663,7 +659,7 @@
 									<span class="alertable">Other</span>
 									<input type="checkbox" class="card alertable" id="otherforcingopening" name="otherforcingopening" />
 								</div>
-							</div>
+							</div> -->
 						</div>
 
 						<span
@@ -1207,10 +1203,10 @@
 								</div>
 							</div>
 						</div><!--end Other Conv. Calls-->
-
+					</div> <!-- end of cardgroup for cc_right -->
+					<div class="cardgroup" grid-area="cc_left">
 						<!--Spl Double,  NT overcalls etc-->
-						<div style="display:grid;">
-							<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
+						<div grid-area="cc_left_left" style="display:grid;">
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">SPECIAL
 								DOUBLES</span>
@@ -1264,9 +1260,9 @@
 								<input type="text" class="card alertable" style="width:100%" id="special_doubles_other_convention_text"
 									name="special_doubles_other_convention_text" />
 							</div>
+							<!-- Special doubles ends -->
 
 							<!-- Simple Overcall section -->
-							<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">SIMPLE
 								OVERCALL</span>
@@ -1312,10 +1308,9 @@
 								<input type="checkbox" class="card" name="simple_overcall_jump_raise_weak_checkbox"
 									id="simple_overcall_new_suit_nf_checkbox" />
 							</div>
-							<!-- </div> -->
+							<!-- Simple Overcall ends -->
 
 							<!-- Jump Overcall -->
-							<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">JUMP
 								OVERCALL</span>
@@ -1330,13 +1325,13 @@
 								<input type="checkbox" class="card" name="jump_overcall_weak_checkbox"
 									id="jump_overcall_weak_checkbox" />
 							</div>
-							<!-- </div> -->
+							<!-- Jump Overcall ends -->
 
 							<!-- Opening Preempts -->
-							<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">OPENING
-								PREEMPTS</span>
+								PREEMPTS
+							</span>
 							<div style="display:flex;align-items:center;justify-content: space-between;">
 								<span>3/4-bids</span>
 								<div style="display:grid">
@@ -1360,10 +1355,9 @@
 								<input type="text" style="width: 100%" class="card alertable" id="opening_preempts_conv_res_text"
 									name="opening_preempts_conv_res_text" />
 							</div>
-							<!-- </div> -->
+							<!-- Opening Preempts ends -->
 
 							<!-- Direct Cuebids -->
-							<!-- <div style="display:flex;flex-direction: column;border:3px solid #333;"> -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">DIRECT
 								CUEBIDS</span>
@@ -1387,11 +1381,15 @@
 								<input type="checkbox" class="card" name="direct_cuebids_michaels_major_checkbox"
 									id="direct_cuebids_michaels_major_checkbox" />
 							</div>
-							<!-- </div> -->
+							<!-- Direct Cuebids div ends -->
+
+						</div>
+						<!-- grid-area cc_left-left ends -->
+
+
+						<div grid-area="cc_left_right">
 
 							<!-- notrump overcalls -->
-
-							<!-- <div style="display:flex;flex-direction:column;border: 3px solid #333;"> -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">NOTRUMP
 								OVERCALLS</span>
@@ -1437,7 +1435,8 @@
 								<input type="text" style="width: 100%" class="card alertable" id="nt_balancing_overcall_convention_text"
 									name="nt_balancing_overcall_convention_text" />
 							</div>
-							<!-- </div> -->
+							<!-- end of notrump overcalls div -->
+
 							<!-- Defense vs notrump -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">DEFENSE
@@ -1481,8 +1480,6 @@
 								<input type="text" class="card alertable" style="width: 100%" id="nt_defense_vs_notrump_other_input2"
 									name="nt_defense_vs_notrump_other_input2" />
 							</div>
-
-							<!-- Over Opponent's T/O Double -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">OVER
 								OPP'S T/O DOUBLE</span>
@@ -1545,11 +1542,13 @@
 									name="over_opp_to_double_other_weak" />
 
 							</div>
+							<!-- end of Opponent's T/O Double div -->
 
-							<!-- Over Opponent's T/O Double -->
+							<!-- Opening Preempts Double -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">VS
-								Opening Preempts Double is</span>
+								Opening Preempts Double is
+							</span>
 							<div style="display: flex; align-items: center;justify-content: space-between;">
 								<span>Takeout</span>
 								<input type="checkbox" class="card" id="over_opening_preempts_double_is_takeout"
@@ -1577,15 +1576,18 @@
 								<input type="text" class="card alertable" id="over_opening_preempts_other"
 									name="over_opening_preempts_other" />
 							</div>
+							<!-- Opening Preempts end -->
+						</div>
 
+						<!-- grid-area cc_left_right ends -->
+						<div grid-area="cc_left_full">
 							<!-- Slam Conventions -->
 							<span
 								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">SLAM
 								CONVENTIONS</span>
 							<div style="display: flex; align-items: center;justify-content: space-between;">
 								<span>Gerber</span>
-								<input type="checkbox" class="card alertable" id="slam_convention_gerber"
-									name="slam_convention_gerber" />
+								<input type="checkbox" class="card alertable" id="slam_convention_gerber" name="slam_convention_gerber" />
 								<span>4NT:Blackwood</span>
 								<input type="checkbox" class="card alertable" id="slam_convention_blackwood"
 									name="slam_convention_blackwood" />
@@ -1616,287 +1618,289 @@
 								<input type="checkbox" class="card alertable" id="slam_convention_vs_interference_ropi"
 									name="slam_convention_vs_interference_ropi" />
 							</div>
-
-							<!-- LEADS section -->
-							<span
-								style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">LEADS</span>
-							<div style="display: grid; grid-template-columns:1fr 1fr; gap: 2px;">
-								<!-- left column	 -->
-								<div style="display:flex;flex-direction: column;">
-									<!-- each row will be a grid container with 10 columns -->
-									<span style="font-weight: bold;display: flex;justify-content: space-around;">versus Suits</span>
-									<div
-										style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; border-right:1px solid #333;">
-										<span style="font-weight:bold;" id="lvs_1_1">x</span><span class="alertable"
-											id="lvs_1_2">x</span><span></span><span></span><span></span><span id="lvs_1_6">x</span><span
-											id="lvs_1_7">x</span><span id="lvs_1_8">x</span><span style="font-weight:bold;"
-											id="lvs_1_9">x</span><span></span>
-										<span id="lvs_2_1">x</span><span id="lvs_2_2">x</span><span style="font-weight:bold;"
-											id="lvs_2_3">x</span><span></span><span></span><span id="lvs_2_6">x</span><span
-											id="lvs_2_7">x</span><span id="lvs_2_8">x</span><span style="font-weight:bold;"
-											id="lvs_2_9">x</span><span id="lvs_2_10">x</span>
-										<span id="lvs_3_1">A</span><span id="lvs_3_2">K</span><span
-											id="lvs_3_3">x</span><span></span><span></span><span style="font-weight:bold;"
-											id="lvs_3_6">T</span><span id="lvs_3_7">9</span><span
-											id="lvs_3_8">x</span><span></span><span></span>
-										<span style="font-weight: bold;" id="lvs_4_1">K</span><span id="lvs_4_2">Q</span><span
-											id="lvs_4_3">x</span><span></span><span></span><span id="lvs_4_6">K</span><span
-											style="font-weight:bold;" id="lvs_4_7">J</span><span id="lvs_4_8">T</span><span
-											id="lvs_4_9">x</span><span></span>
-										<span style="font-weight: bold;" id="lvs_5_1">Q</span><span id="lvs_5_2">J</span><span
-											id="lvs_5_3">x</span><span></span><span></span><span id="lvs_5_6">K</span><span
-											style="font-weight:bold;" id="lvs_5_7">T</span><span id="lvs_5_8">9</span><span
-											id="lvs_5_9">x</span><span></span>
-										<span style="font-weight: bold;" id="lvs_6_1">J</span><span id="lvs_6_2">T</span><span
-											id="lvs_6_3">9</span><span></span><span></span><span id="lvs_6_6">Q</span><span
-											style="font-weight:bold;" id="lvs_6_7">T</span><span id="lvs_6_8">9</span><span
-											id="lvs_6_9">x</span><span></span>
-										<span style="font-weight: bold;" id="lvs_7_1">K</span><span id="lvs_7_2">Q</span><span
-											id="lvs_7_3">T</span><span
-											id="lvs_7_4">9</span><span></span><span></span><span></span><span></span><span></span><span></span>
-									</div>
-								</div>
-								<!-- right column -->
-								<div style="display:flex;flex-direction: column;">
-									<span style="font-weight: bold;display: flex;justify-content: space-around;">versus Notrump</span>
-									<!-- each row will be a grid container with 10 columns -->
-									<div
-										style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; border-right:1px solid #333;">
-										<span style="font-weight:bold;" id="lvn_1_1">x</span><span class="alertable"
-											id="lvn_1_2">x</span><span></span><span></span><span></span><span style="font-weight:bold;"
-											id="lvn_1_6">x</span><span id="lvn_1_7">x</span><span id="lvn_1_8">x</span><span
-											id="lvn_1_9">x</span><span></span>
-										<span style="font-weight:bold;" id="lvn_2_1">x</span><span id="lvn_2_2">x</span><span
-											id="lvn_2_3">x</span><span></span><span></span><span id="lvn_2_6">x</span><span
-											id="lvn_2_7">x</span><span id="lvn_2_8">x</span><span style="font-weight:bold;"
-											id="lvn_2_9">x</span><span id="lvn_2_10">x</span>
-										<span id="lvn_3_1">A</span><span style="font-weight:bold;" id="lvn_3_2">K</span><span
-											id="lvn_3_3">J</span><span id="lvn_3_4">x</span><span></span><span id="lvn_3_6">A</span><span
-											style="font-weight:bold;" id="lvn_3_7">Q</span><span id="lvn_3_8">J</span><span
-											id="lvn_3_9">x</span><span></span>
-										<span id="lvn_4_1">A</span><span id="lvn_4_2">J</span><span style="font-weight: bold;"
-											id="lvn_4_3">T</span><span id="lvn_4_4">9</span><span></span><span id="lvn_4_6">A</span><span
-											style="font-weight:bold;" id="lvn_4_7">T</span><span id="lvn_4_8">9</span><span
-											id="lvn_4_9">x</span><span></span>
-										<span style="font-weight: bold;" id="lvn_5_1">K</span><span id="lvn_5_2">Q</span><span
-											id="lvn_5_3">J</span><span id="lvn_5_4">x</span><span></span><span id="lvn_5_6">K</span><span
-											style="font-weight:bold;" id="lvn_5_7">Q</span><span id="lvn_5_8">T</span><span
-											id="lvn_5_9">9</span><span></span>
-										<span style="font-weight: bold;" id="lvn_6_1">Q</span><span id="lvn_6_2">J</span><span
-											id="lvn_6_3">T</span><span id="lvn_6_4">x</span><span></span><span id="lvn_6_6">Q</span><span
-											style="font-weight:bold;" id="lvn_6_7">T</span><span id="lvn_6_8">9</span><span
-											id="lvn_6_9">x</span><span></span>
-										<span style="font-weight: bold;" id="lvn_7_1">J</span><span id="lvn_7_2">T</span><span
-											id="lvn_7_3">9</span><span id="lvn_7_4">x</span><span></span><span style="font-weight: bold;"
-											id="lvn_7_6">T</span><span id="lvn_7_7">9</span><span id="lvn_7_8">x</span><span
-											id="lvn_7_9">x</span><span></span>
-									</div>
-								</div>
-							</div>
-
-							<!--Length leads-->
-							<div style="display: flex;flex-direction: column;">
-								<span
-									style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">LENGTH
-									LEADS</span>
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<!-- first row -->
-									<span>4th Best</span>
-									<div style="display:flex">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="length_leads_vs_suits" name="length_leads_4th_vs_suits">
-									</div>
-									<div style="display:flex; justify-self:end;">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="length_leads_vs_nt" name="length_leads_4th_vs_nt">
-									</div>
-									<!-- second row -->
-									<span>3rd/5th Best</span>
-									<div style="display:flex">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="length_leads_3rd5th_vs_suits"
-											name="length_leads_3rd5th_vs_suits">
-									</div>
-									<div style="display:flex; justify-self:end;">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="length_leads_vs_nt" name="length_leads_3rd5th_vs_nt">
-									</div>
-									<!-- third row -->
-									<span></span>
-									<span></span>
-									<div style="display:flex; justify-self:end;">
-										<span>Attitude vs NT</span>
-										<input type="checkbox" class="card" id="length_leads_attitude_vs_nt"
-											name="length_leads_attitude_vs_nt">
-									</div>
-								</div>
-							</div>
-
-							<!--Primary Signal to partner's leads-->
-							<div style="display: flex;flex-direction: column;">
-								<span
-									style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">PRIMARY
-									SIGNAL TO PARTNER'S LEADS</span>
-								<div style="display:flex;justify-content:space-between;">
-									<span>Attitude</span>
-									<input type="checkbox" class="card" id="primary_signal_attitude" name="primary_signal_attitude">
-									<span>Count</span>
-									<input type="checkbox" class="card" id="primary_signal_count" name="primary_signal_count">
-									<span>Suit Preference</span>
-									<input type="checkbox" class="card" id="primary_signal_suit_preference"
-										name="primary_signal_suit_preference">
-								</div>
-							</div>
-
-							<!-- Defensive Carding -->
-							<div style="display: flex;flex-direction: column;">
-								<span
-									style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">DEFENSIVE
-									CARDING</span>
-								<!-- <div style="display:flex;justify-content:space-between;"> -->
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<span>Standard:</span>
-									<div style="display:flex">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_vs_suits"
-											name="defensive_carding_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_vs_nt" name="defensive_carding_vs_nt">
-									</div>
-								</div>
-								<div style="display:flex;justify-content:space-between;">
-									<span>Except:</span>
-									<input type="checkbox" class="card" id="defensive_carding_except" name="defensive_carding_except">
-								</div>
-								<div style="display:flex;justify-content:space-between;">
-									<input type="text" class="card" style="width:100%;" id="defensive_carding_except_text1"
-										name="defensive_carding_except_text1">
-								</div>
-								<div style="display:flex;justify-content:space-between;">
-									<input type="text" class="card" style="width:100%;" id="defensive_carding_except_text2"
-										name="defensive_carding_except_text2">
-								</div>
-								<span>Upside-Down:</span>
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<span>Count</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_upside_down_count_vs_suits"
-											name="defensive_carding_upside_down_count_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_upside_down_count_vs_nt"
-											name="defensive_carding_upside_down_count_vs_nt">
-									</div>
-								</div>
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<span>Attitude</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_upside_down_attitude_vs_suits"
-											name="defensive_carding_upside_down_attitude_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_upside_down_attitude_vs_nt"
-											name="defensive_carding_upside_down_attitude_vs_nt">
-									</div>
-								</div>
-								<span style="font-weight:bold;border-top: 1px solid black;">FIRST DISCARD</span>
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<span>Lavinthal</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_first_discard_lavinthal_vs_suits"
-											name="defensive_carding_first_discard_lavinthal_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_first_discard_lavinthal_vs_nt"
-											name="defensive_carding_first_discard_lavinthal_vs_nt">
-									</div>
-									<span>Odd/Even</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_first_discard_oddeven_vs_suits"
-											name="defensive_carding_first_discard_oddeven_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_first_discard_oddeven_vs_nt"
-											name="defensive_carding_first_discard_oddeven_vs_nt">
-									</div>
-								</div>
-								<span style="font-weight:bold;border-top: 1px solid black;">OTHER CARDING</span>
-								<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
-									<span>Smith Echo</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_smith_echo_vs_suits"
-											name="defensive_carding_other_carding_smith_echo_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_smith_echo_vs_nt"
-											name="defensive_carding_other_carding_smith_echo_vs_nt">
-									</div>
-									<span>Trump Suit Pref.</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_trump_suit_pref_vs_suits"
-											name="defensive_carding_other_carding_trump_suit_pref_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_trump_suit_pref_vs_nt"
-											name="defensive_carding_other_carding_trump_suit_pref_vs_nt">
-									</div>
-									<span>Foster Echo</span>
-									<div style="display:flex;">
-										<span>vs SUITS</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_foster_echo_vs_suits"
-											name="defensive_carding_other_carding_foster_echo_vs_suits">
-									</div>
-									<div style="display:flex;justify-self:end">
-										<span>vs NT</span>
-										<input type="checkbox" class="card" id="defensive_carding_other_carding_foster_echo_vs_nt"
-											name="defensive_carding_other_carding_foster_echo_vs_nt">
-									</div>
-								</div>
-								<!-- </div>end Spl Double,  NT overcalls etc -->
-							</div> <!-- end of defensive carding -->
-						</div> <!-- end of content within section-->
-					</div> <!-- end of cardgroup-->
-
-					<div>
-						<!-- Give this card a name -->
-						<span style="font-weight:bold;margin-top:10px;margin-bottom:10px;width: 100%;text-align: left;">Card
-							Name:</span>
-						<input style="width: 100%;" class="card" type="text" name="card_name" id="card_name"
-							placeholder="Enter card name">
-						<!-- Share Convention Card With Another Player -->
-						<!-- Options will be populated dynamically with other player names -->
-						<span style="font-weight:bold;margin-top:10px;margin-bottom:10px;width: 100%;text-align: left;">Share
-							with:</span>
-						<select style="width: 100%;height:30px;" name="sharecardwithselect" id="sharecardwithselect">
-							<option value="">Select a player to share with</option>
-						</select>
-						<span style="font-weight:bold;width:100%">Permission:</span>
-						<div style="display:flex;align-items: center;justify-content: flex-start;">
-							<input type="radio" name="permission_level" id="permission_level_edit" value="edit">
-							<label for="permission_level_edit">Edit</label>
-							<input type="radio" name="permission_level" id="permission_level_view" value="view">
-							<label for="permission_level_view">View</label>
 						</div>
+
+						<div grid-area="cc_left_left">
+						<!-- LEADS section -->
+						<span
+							style="font-weight: bold;display: flex;justify-content: space-around;border-top: 1px solid black;">LEADS</span>
+						<div style="display: grid; grid-template-columns:1fr 1fr; gap: 2px;">
+							<!-- left column	 -->
+							<div style="display:flex;flex-direction: column;">
+								<!-- each row will be a grid container with 10 columns -->
+								<span style="font-weight: bold;display: flex;justify-content: space-around;">versus Suits</span>
+								<div
+									style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; border-right:1px solid #333;">
+									<span style="font-weight:bold;" id="lvs_1_1">x</span><span class="alertable"
+										id="lvs_1_2">x</span><span></span><span></span><span></span><span id="lvs_1_6">x</span><span
+										id="lvs_1_7">x</span><span id="lvs_1_8">x</span><span style="font-weight:bold;"
+										id="lvs_1_9">x</span><span></span>
+									<span id="lvs_2_1">x</span><span id="lvs_2_2">x</span><span style="font-weight:bold;"
+										id="lvs_2_3">x</span><span></span><span></span><span id="lvs_2_6">x</span><span
+										id="lvs_2_7">x</span><span id="lvs_2_8">x</span><span style="font-weight:bold;"
+										id="lvs_2_9">x</span><span id="lvs_2_10">x</span>
+									<span id="lvs_3_1">A</span><span id="lvs_3_2">K</span><span
+										id="lvs_3_3">x</span><span></span><span></span><span style="font-weight:bold;"
+										id="lvs_3_6">T</span><span id="lvs_3_7">9</span><span
+										id="lvs_3_8">x</span><span></span><span></span>
+									<span style="font-weight: bold;" id="lvs_4_1">K</span><span id="lvs_4_2">Q</span><span
+										id="lvs_4_3">x</span><span></span><span></span><span id="lvs_4_6">K</span><span
+										style="font-weight:bold;" id="lvs_4_7">J</span><span id="lvs_4_8">T</span><span
+										id="lvs_4_9">x</span><span></span>
+									<span style="font-weight: bold;" id="lvs_5_1">Q</span><span id="lvs_5_2">J</span><span
+										id="lvs_5_3">x</span><span></span><span></span><span id="lvs_5_6">K</span><span
+										style="font-weight:bold;" id="lvs_5_7">T</span><span id="lvs_5_8">9</span><span
+										id="lvs_5_9">x</span><span></span>
+									<span style="font-weight: bold;" id="lvs_6_1">J</span><span id="lvs_6_2">T</span><span
+										id="lvs_6_3">9</span><span></span><span></span><span id="lvs_6_6">Q</span><span
+										style="font-weight:bold;" id="lvs_6_7">T</span><span id="lvs_6_8">9</span><span
+										id="lvs_6_9">x</span><span></span>
+									<span style="font-weight: bold;" id="lvs_7_1">K</span><span id="lvs_7_2">Q</span><span
+										id="lvs_7_3">T</span><span
+										id="lvs_7_4">9</span><span></span><span></span><span></span><span></span><span></span><span></span>
+								</div>
+							</div>
+							<!-- right column -->
+							<div style="display:flex;flex-direction: column;">
+								<span style="font-weight: bold;display: flex;justify-content: space-around;">versus Notrump</span>
+								<!-- each row will be a grid container with 10 columns -->
+								<div
+									style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; border-right:1px solid #333;">
+									<span style="font-weight:bold;" id="lvn_1_1">x</span><span class="alertable"
+										id="lvn_1_2">x</span><span></span><span></span><span></span><span style="font-weight:bold;"
+										id="lvn_1_6">x</span><span id="lvn_1_7">x</span><span id="lvn_1_8">x</span><span
+										id="lvn_1_9">x</span><span></span>
+									<span style="font-weight:bold;" id="lvn_2_1">x</span><span id="lvn_2_2">x</span><span
+										id="lvn_2_3">x</span><span></span><span></span><span id="lvn_2_6">x</span><span
+										id="lvn_2_7">x</span><span id="lvn_2_8">x</span><span style="font-weight:bold;"
+										id="lvn_2_9">x</span><span id="lvn_2_10">x</span>
+									<span id="lvn_3_1">A</span><span style="font-weight:bold;" id="lvn_3_2">K</span><span
+										id="lvn_3_3">J</span><span id="lvn_3_4">x</span><span></span><span id="lvn_3_6">A</span><span
+										style="font-weight:bold;" id="lvn_3_7">Q</span><span id="lvn_3_8">J</span><span
+										id="lvn_3_9">x</span><span></span>
+									<span id="lvn_4_1">A</span><span id="lvn_4_2">J</span><span style="font-weight: bold;"
+										id="lvn_4_3">T</span><span id="lvn_4_4">9</span><span></span><span id="lvn_4_6">A</span><span
+										style="font-weight:bold;" id="lvn_4_7">T</span><span id="lvn_4_8">9</span><span
+										id="lvn_4_9">x</span><span></span>
+									<span style="font-weight: bold;" id="lvn_5_1">K</span><span id="lvn_5_2">Q</span><span
+										id="lvn_5_3">J</span><span id="lvn_5_4">x</span><span></span><span id="lvn_5_6">K</span><span
+										style="font-weight:bold;" id="lvn_5_7">Q</span><span id="lvn_5_8">T</span><span
+										id="lvn_5_9">9</span><span></span>
+									<span style="font-weight: bold;" id="lvn_6_1">Q</span><span id="lvn_6_2">J</span><span
+										id="lvn_6_3">T</span><span id="lvn_6_4">x</span><span></span><span id="lvn_6_6">Q</span><span
+										style="font-weight:bold;" id="lvn_6_7">T</span><span id="lvn_6_8">9</span><span
+										id="lvn_6_9">x</span><span></span>
+									<span style="font-weight: bold;" id="lvn_7_1">J</span><span id="lvn_7_2">T</span><span
+										id="lvn_7_3">9</span><span id="lvn_7_4">x</span><span></span><span style="font-weight: bold;"
+										id="lvn_7_6">T</span><span id="lvn_7_7">9</span><span id="lvn_7_8">x</span><span
+										id="lvn_7_9">x</span><span></span>
+								</div>
+							</div>
+						</div>
+
+						<!--Length leads-->
+						<div style="display: flex;flex-direction: column;">
+							<span
+								style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">LENGTH
+								LEADS</span>
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<!-- first row -->
+								<span>4th Best</span>
+								<div style="display:flex">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="length_leads_vs_suits" name="length_leads_4th_vs_suits">
+								</div>
+								<div style="display:flex; justify-self:end;">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="length_leads_vs_nt" name="length_leads_4th_vs_nt">
+								</div>
+								<!-- second row -->
+								<span>3rd/5th Best</span>
+								<div style="display:flex">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="length_leads_3rd5th_vs_suits"
+										name="length_leads_3rd5th_vs_suits">
+								</div>
+								<div style="display:flex; justify-self:end;">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="length_leads_vs_nt" name="length_leads_3rd5th_vs_nt">
+								</div>
+								<!-- third row -->
+								<span></span>
+								<span></span>
+								<div style="display:flex; justify-self:end;">
+									<span>Attitude vs NT</span>
+									<input type="checkbox" class="card" id="length_leads_attitude_vs_nt"
+										name="length_leads_attitude_vs_nt">
+								</div>
+							</div>
+						</div>
+
+						<!--Primary Signal to partner's leads-->
+						<div style="display: flex;flex-direction: column;">
+							<span
+								style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">PRIMARY
+								SIGNAL TO PARTNER'S LEADS</span>
+							<div style="display:flex;justify-content:space-between;">
+								<span>Attitude</span>
+								<input type="checkbox" class="card" id="primary_signal_attitude" name="primary_signal_attitude">
+								<span>Count</span>
+								<input type="checkbox" class="card" id="primary_signal_count" name="primary_signal_count">
+								<span>Suit Preference</span>
+								<input type="checkbox" class="card" id="primary_signal_suit_preference"
+									name="primary_signal_suit_preference">
+							</div>
+						</div>
+						</div>
+
+						<!-- Defensive Carding -->
+						<div grid-area="cc_left_right" style="display: flex;flex-direction: column;">
+							<span
+								style="font-weight: bold; display: flex; justify-content: space-around; border-top:1px solid black;">DEFENSIVE
+								CARDING</span>
+							<!-- <div style="display:flex;justify-content:space-between;"> -->
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<span>Standard:</span>
+								<div style="display:flex">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_vs_suits" name="defensive_carding_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_vs_nt" name="defensive_carding_vs_nt">
+								</div>
+							</div>
+							<div style="display:flex;justify-content:space-between;">
+								<span>Except:</span>
+								<input type="checkbox" class="card" id="defensive_carding_except" name="defensive_carding_except">
+							</div>
+							<div style="display:flex;justify-content:space-between;">
+								<input type="text" class="card" style="width:100%;" id="defensive_carding_except_text1"
+									name="defensive_carding_except_text1">
+							</div>
+							<div style="display:flex;justify-content:space-between;">
+								<input type="text" class="card" style="width:100%;" id="defensive_carding_except_text2"
+									name="defensive_carding_except_text2">
+							</div>
+							<span>Upside-Down:</span>
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<span>Count</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_upside_down_count_vs_suits"
+										name="defensive_carding_upside_down_count_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_upside_down_count_vs_nt"
+										name="defensive_carding_upside_down_count_vs_nt">
+								</div>
+							</div>
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<span>Attitude</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_upside_down_attitude_vs_suits"
+										name="defensive_carding_upside_down_attitude_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_upside_down_attitude_vs_nt"
+										name="defensive_carding_upside_down_attitude_vs_nt">
+								</div>
+							</div>
+							<span style="font-weight:bold;border-top: 1px solid black;">FIRST DISCARD</span>
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<span>Lavinthal</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_first_discard_lavinthal_vs_suits"
+										name="defensive_carding_first_discard_lavinthal_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_first_discard_lavinthal_vs_nt"
+										name="defensive_carding_first_discard_lavinthal_vs_nt">
+								</div>
+								<span>Odd/Even</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_first_discard_oddeven_vs_suits"
+										name="defensive_carding_first_discard_oddeven_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_first_discard_oddeven_vs_nt"
+										name="defensive_carding_first_discard_oddeven_vs_nt">
+								</div>
+							</div>
+							<span style="font-weight:bold;border-top: 1px solid black;">OTHER CARDING</span>
+							<div style="display:grid;grid-template-columns: 2fr 1fr 2fr;">
+								<span>Smith Echo</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_smith_echo_vs_suits"
+										name="defensive_carding_other_carding_smith_echo_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_smith_echo_vs_nt"
+										name="defensive_carding_other_carding_smith_echo_vs_nt">
+								</div>
+								<span>Trump Suit Pref.</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_trump_suit_pref_vs_suits"
+										name="defensive_carding_other_carding_trump_suit_pref_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_trump_suit_pref_vs_nt"
+										name="defensive_carding_other_carding_trump_suit_pref_vs_nt">
+								</div>
+								<span>Foster Echo</span>
+								<div style="display:flex;">
+									<span>vs SUITS</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_foster_echo_vs_suits"
+										name="defensive_carding_other_carding_foster_echo_vs_suits">
+								</div>
+								<div style="display:flex;justify-self:end">
+									<span>vs NT</span>
+									<input type="checkbox" class="card" id="defensive_carding_other_carding_foster_echo_vs_nt"
+										name="defensive_carding_other_carding_foster_echo_vs_nt">
+								</div>
+							</div>
+							<!-- </div>end Spl Double,  NT overcalls etc -->
+						</div> <!-- end of defensive carding -->
+					</div> <!-- end of grid-area cc_left -->
+				</div> <!-- end of convention card details-->
+				<div id="cardNameShareAndPermissions">
+					<!-- Give this card a name -->
+					<span style="font-weight:bold;margin-top:10px;margin-bottom:10px;width: 100%;text-align: left;">Card
+						Name:</span>
+					<input style="width: 100%;" class="card" type="text" name="card_name" id="card_name"
+						placeholder="Enter card name">
+					<!-- Share Convention Card With Another Player -->
+					<!-- Options will be populated dynamically with other player names -->
+					<span style="font-weight:bold;margin-top:10px;margin-bottom:10px;width: 100%;text-align: left;">Share
+						with:</span>
+					<select style="width: 100%;height:30px;" name="sharecardwithselect" id="sharecardwithselect">
+						<option value="">Select a player to share with</option>
+					</select>
+					<span style="font-weight:bold;width:100%">Permission:</span>
+					<div style="display:flex;align-items: center;justify-content: flex-start;">
+						<input type="radio" name="permission_level" id="permission_level_edit" value="edit">
+						<label for="permission_level_edit">Edit</label>
+						<input type="radio" name="permission_level" id="permission_level_view" value="view">
+						<label for="permission_level_view">View</label>
 					</div>
-					<div style="display:flex;justify-content: space-around;margin-top: 10px;">
-						<button type="submit" style="padding: 0px 10px;">Submit</button>
-						<button type="button" id="cancelConventionCardBtn" style="padding: 0px 10px;">Cancel</button>
-					</div>
-				</div> <!-- end of conventionCardDetails -->
+				</div>
+				<div style="display:flex;justify-content: space-around;margin-top: 10px;">
+					<button type="submit" style="padding: 0px 10px;">Submit</button>
+					<button type="button" id="cancelConventionCardBtn" style="padding: 0px 10px;">Cancel</button>
+					<!-- <button type="button" id="printConventionCardBtn" style="padding: 0px 10px;">Print</button> -->
+					<button type="button" id="downloadConventionCardBtn" style="padding: 0px 10px;">Download PDF</button>
+				</div>
 			</form>
 		</div>
 	</div>
@@ -1904,7 +1908,7 @@
 	<!-- The Modal -->
 	<div id="loginmodal" class="modal">
 		<span class="close" style="position:absolute;top:17px;right:28px;" onclick="closeLoginModal()">&times;</span>
-		
+
 		<!-- Modal content -->
 		<div class="modal-content" style="height:70%">
 			<!-- <span id="closeLoginModal" class="close" onclick="closeLoginModal()">&times;</span> -->
@@ -1961,7 +1965,8 @@
 
 		<!-- Modal content -->
 		<div class="modal-content">
-			<span id="closeChangePasswordModal" style="position:absolute;top:17px;right:28px;" class="close" onclick="closeChangePasswordModal()">&times;</span>
+			<span id="closeChangePasswordModal" style="position:absolute;top:17px;right:28px;" class="close"
+				onclick="closeChangePasswordModal()">&times;</span>
 			<h2>Password - Create or Change</h2>
 			<form action="">
 				<div class="fields">
@@ -2051,7 +2056,8 @@
 
 	<div id="resetPasswordModal" class="modal">
 		<div class="modal-content">
-			<span class="close" style="position:absolute;top:17px;right:28px;" onclick="closeResetPasswordModal()">&times;</span>
+			<span class="close" style="position:absolute;top:17px;right:28px;"
+				onclick="closeResetPasswordModal()">&times;</span>
 			<h2>Reset Password</h2>
 			<div class="fields">
 				<div class="field full">

@@ -1,0 +1,187 @@
+// sqlite internal table (optional to keep in docs)
+Table sqlite_sequence {
+  name text
+  seq integer
+}
+
+Table mailinglist {
+  id integer [pk, increment, not null]
+  name text [not null]
+  description text
+}
+
+Table guestinquiry {
+  id integer [pk, increment, not null]
+  firstname text
+  lastname text
+  email text
+  phone text
+  acbl text
+  visitdate text
+  message text
+}
+
+Table sessions {
+  sid text [pk]
+  expired text
+  sess text
+}
+
+Table announcement {
+  id integer [pk, increment]
+  playerid integer
+  title text
+  announcement text
+  displaytill integer
+  del integer
+  priority integer
+}
+
+Table player {
+  id integer [pk, increment, not null]
+  first text
+  last text
+  phone text
+  email text
+  dob_month integer
+  dob_date integer
+  ice_phone text
+  ice_relation text
+  image_path text
+  m1 integer
+  t1 integer
+  f1 integer
+  ug integer
+  director integer
+  acblnumber text
+  username text [unique]
+  password text
+  reset_token text
+  reset_token_expires integer
+  position text
+  dateplayingconfirmed text
+  dateplayingconfirmedby text
+
+  indexes {
+    (first, last) [unique]
+  }
+}
+
+Table potm {
+  id integer [pk, increment, not null]
+  potmmonth integer
+  potmyear integer
+  playerid integer
+  comment text
+  potmplayerid integer
+
+  indexes {
+    (potmmonth, potmyear, playerid) [unique, name: "UniqueKey"]
+  }
+}
+
+Table blogs {
+  id integer [pk, increment, not null]
+  playerid integer
+  createddate text
+  title text
+  blog text
+
+  indexes {
+    (playerid, title) [unique]
+  }
+}
+
+Table blogcomments {
+  id integer [pk, increment, not null]
+  blogid integer
+  playerid integer
+  comment text
+  createddate text
+}
+
+Table celebration {
+  id integer [pk, increment, not null]
+  createdbyplayerid integer [not null]
+  celebrationname integer [not null]
+  celebrationdate text
+  celebrationdescription text
+  archive integer [default: 0]
+
+  indexes {
+    (celebrationname) [unique, name: "celname"]
+  }
+}
+
+Table celebrationimages {
+  id integer [pk, increment, not null]
+  celebrationid integer [not null]
+  image_path text [not null]
+  archive integer [default: 0]
+}
+
+Table convention_cards {
+  id integer [pk, increment]
+  created_by integer [not null]
+  card_name text [not null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  favorite boolean
+}
+
+Table convention_card_shares {
+  id integer [pk, increment]
+  card_id integer [not null]
+  shared_with integer [not null]
+  permission_level text [default: 'view']
+}
+
+Table emails {
+  id integer [pk, increment, not null]
+  messageid text
+  sentbyplayerid integer
+  senttoemail text
+  sentdate text
+  subject text
+  emailtext text
+  accepted text
+  delivered text
+  storagekey text
+  reply text
+}
+
+Table emaildetails {
+  id integer [pk, increment, not null]
+  emailid integer
+  senttoplayerid integer
+  sentoemailaddress text
+  emailstatus text
+}
+
+Table mailinglistdetails {
+  id integer [pk, increment, not null]
+  playerid integer
+  mailinglistid integer
+}
+
+// Foreign keys
+Ref: announcement.playerid > player.id
+Ref: potm.playerid > player.id
+Ref: potm.potmplayerid > player.id
+
+Ref: blogs.playerid > player.id [delete: cascade]
+Ref: blogcomments.blogid > blogs.id [delete: cascade]
+Ref: blogcomments.playerid > player.id [delete: cascade]
+
+Ref: celebration.createdbyplayerid > player.id [delete: cascade]
+Ref: celebrationimages.celebrationid > celebration.id [delete: cascade]
+
+Ref: convention_cards.created_by > player.id [delete: cascade]
+Ref: convention_card_shares.card_id > convention_cards.id [delete: cascade]
+Ref: convention_card_shares.shared_with > player.id [delete: cascade]
+
+Ref: emails.sentbyplayerid > player.id [delete: cascade]
+Ref: emaildetails.emailid > emails.id [delete: cascade]
+Ref: emaildetails.senttoplayerid > player.id [delete: cascade]
+
+Ref: mailinglistdetails.mailinglistid > mailinglist.id [delete: cascade]
+Ref: mailinglistdetails.playerid > player.id [delete: cascade]

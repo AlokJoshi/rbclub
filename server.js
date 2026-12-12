@@ -754,7 +754,8 @@ app.delete('/playerdata/:id', async (req, res) => {
     }
     const playerId = req.params.id;
     try {
-        db.prepare('DELETE FROM mailinglistdetails WHERE playerid = ?;').run(playerId);
+        // let the database handle cascading deletes if foreign key constraints are set
+        // db.prepare('DELETE FROM mailinglistdetails WHERE playerid = ?;').run(playerId);
         const result = db.prepare('DELETE FROM player WHERE id = ? RETURNING *;').run(playerId);
         if (result.changes === 0) {
             return res.status(404).json({ error: 'Player not found' });

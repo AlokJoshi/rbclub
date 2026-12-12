@@ -380,6 +380,16 @@ html {
 		font-size: 11pt;
 	}
 
+	div#conventioncardmodal .modal-content {
+		padding: 0px 0px;
+	}
+
+	/* Reduces vertical density by shrinking row height and text alignment */
+	div#notrumpopeningbids>div>div {
+		height: 16px;
+		line-height: 16px;
+	}
+
 }
 
 body {
@@ -4403,6 +4413,130 @@ td {
 
 .phrase {
 	text-align: center;
+}
+
+@media print {
+
+	body.print-convention-card #wrapper,
+	body.print-convention-card .copyright,
+	body.print-convention-card #cardNameShareAndPermissions {
+		display: none !important;
+	}
+
+	body.print-convention-card #conventionCardDetails {
+		display: flex !important;
+		flex-wrap: wrap;
+		column-gap: 12px;
+		row-gap: 8px;
+		align-items: start;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left'] {
+		order: 1;
+		width: calc(50% - 6px);
+		min-width: 0;
+		align-self: flex-start;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 10px;
+		row-gap: 6px;
+		align-items: start;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left'] {
+		grid-column: 1;
+		align-self: start;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right'] {
+		grid-column: 2;
+		align-self: start;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_full'] {
+		grid-column: 1 / -1;
+		align-self: start;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>:not([grid-area='cc_left_left']):not([grid-area='cc_left_right']):not([grid-area='cc_left_full']) {
+		grid-column: 1 / -1;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left'] * {
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left'],
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right'] {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left']>div,
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right']>div {
+		min-width: 0;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left']>div[style*='display:flex'],
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right']>div[style*='display:flex'] {
+		flex-wrap: wrap !important;
+		column-gap: 6px;
+		row-gap: 3px;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left'] input.card,
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right'] input.card,
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_left'] select.card,
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_left']>[grid-area='cc_left_right'] select.card {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	body.print-convention-card #conventionCardDetails>div[grid-area='cc_right'] {
+		order: 2;
+		width: calc(50% - 6px);
+		min-width: 0;
+		align-self: flex-start;
+	}
+
+	/* body.print-convention-card #conventionCardDetails>div:first-child {
+		order: 1;
+		width: 100%;
+	} */
+
+	body.print-convention-card #conventionCardDetails>div:not([grid-area]):not(:first-child) {
+		order: 4;
+		width: 100%;
+	}
+
+	body.print-convention-card #conventioncardmodal {
+		display: block !important;
+		position: static !important;
+		height: auto !important;
+		overflow: visible !important;
+		background-color: #fff !important;
+	}
+
+	body.print-convention-card #conventioncardmodal .modal-content {
+		width: 100% !important;
+		max-height: none !important;
+		overflow: visible !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: none !important;
+	}
+
+	body.print-convention-card #conventioncardmodal .close,
+	body.print-convention-card #conventioncardmodal #creatingNewConventionCarddiv,
+	body.print-convention-card #conventioncardmodal #editingConventionCarddiv,
+	body.print-convention-card #conventioncardmodal #cancelConventionCardBtn,
+	/* body.print-convention-card #conventioncardmodal #printConventionCardBtn, */
+	body.print-convention-card #conventioncardmodal #downloadConventionCardBtn,
+	body.print-convention-card #conventioncardmodal button[type='submit'] {
+		display: none !important;
+	}
+
 	font-size: 1.0rem;
 	font-weight: 800;
 	border-radius: 30px;

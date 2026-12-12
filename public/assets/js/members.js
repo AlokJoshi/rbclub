@@ -2403,7 +2403,7 @@ function setConventionCardReadOnly(readOnly) {
   if (!detailsEl) return;
 
   detailsEl.querySelectorAll('input, select, textarea, button').forEach((el) => {
-    if (el.id === 'cancelConventionCardBtn') {
+    if (el.id === 'cancelConventionCardBtn' || el.id === 'printConventionCardBtn' || el.id === 'downloadConventionCardBtn') {
       el.disabled = false;
       return;
     }
@@ -2689,6 +2689,26 @@ existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => 
 
 document.getElementById('cancelConventionCardBtn').addEventListener('click', async () => {
   await closeconventioncardmodal();
+});
+
+function printConventionCard() {
+  document.body.classList.add('print-convention-card');
+  window.print();
+}
+
+function clearConventionCardPrintMode() {
+  document.body.classList.remove('print-convention-card');
+}
+
+window.addEventListener('afterprint', clearConventionCardPrintMode);
+
+// document.getElementById('printConventionCardBtn').addEventListener('click', async () => {
+//   printConventionCard();
+// });
+
+document.getElementById('downloadConventionCardBtn').addEventListener('click', async () => {
+  showCustomAlert('In the print dialog, choose "Save as PDF" (or "Microsoft Print to PDF") to download.', 6);
+  printConventionCard();
 });
 
 async function closeconventioncardmodal() {

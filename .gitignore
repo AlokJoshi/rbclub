@@ -76,3 +76,7 @@ riversidebridgeclub.com.conf
 *.xcf
 *.eps
 *.svg
+
+# local one-off DB migration scripts
+dbmigration1.sql
+dbmigration2.sql
