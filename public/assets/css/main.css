@@ -293,6 +293,8 @@ input[type="text"].card {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	padding: 0;
+	grid-auto-rows: max-content;
+	border-bottom: 2px solid #ccc;
 }
 
 @-ms-viewport {
@@ -388,6 +390,37 @@ html {
 	div#notrumpopeningbids>div>div {
 		height: 16px;
 		line-height: 16px;
+	}
+
+	div#notrumpopeningbids input[type="number"].card {
+    width: 30px;
+    height: 15px;
+    padding: 0px;
+	}
+
+	div#notrumpopeningbids input[type="text"].card {
+    height: 15px;
+    padding: 0px;
+	}
+
+	div#twoandthreentopeningbids>div>div {
+		height: 16px;
+		line-height: 16px;
+	}
+
+	div#twoandthreentopeningbids input[type="number"].card {
+    width: 30px;
+    height: 15px;
+    padding: 0px;
+	}
+	div#twoandthreentopeningbids input[type="text"].card {
+    height: 15px;
+    padding: 0px;
+	}
+
+	.card span {
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 
 }
