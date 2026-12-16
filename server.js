@@ -1889,12 +1889,13 @@ app.get('/blogcomments/:blogid', (req, res) => {
 app.post('/conventioncard', (req, res) => {
     const payload = req.body || {};
     try {
-        console.log(Object.values(payload))
+        // console.log(Object.values(payload))
         
         const playerid = payload.playerid;
         const card_name = payload.card_name;
         const permission_level = payload.permission_level;
         const shareWith = payload.sharecardwithselect;
+        console.log('Player ID:', playerid, 'Card Name:', card_name, 'Share With Player ID:', shareWith, 'Permission Level:', permission_level);
         
         // create a transaction to ensure all inserts succeed or fail together
         const transaction = db.transaction((playerid,card_name,shareWith, permission_level) => {
@@ -1903,18 +1904,20 @@ app.post('/conventioncard', (req, res) => {
             const cardStmt = db.prepare(`INSERT INTO convention_cards (created_by, card_name) VALUES (?, ?)`);
             const cardResult = cardStmt.run(playerid, card_name);
             if (cardResult.changes === 0) {
+                console.log('Failed to insert into convention_cards table');
                 throw new Error('The convention card could not be created');
             }
             const cardId = cardResult.lastInsertRowid;
-
+            
             // we add the card id to the payload so it can be used in the convention_card_details insert
             payload.card_id = cardId;
             // we remove sharecardwithselect and other non-detail keys from the payload
             const keys = Object.keys(payload).filter(k => k !== 'sharecardwithselect' && k !== 'card_name' && k !== 'playerid' && k !== 'permission_level');
-
+            
             const stmt = db.prepare(`INSERT INTO convention_card_details (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`);
             const result = stmt.run(...keys.map(k => payload[k]));
             if (result.changes === 0) {
+                console.log('Failed to insert intoconvention_card_details table');
                 throw new Error('The convention card could not be created');
             }
 
@@ -1923,7 +1926,11 @@ app.post('/conventioncard', (req, res) => {
             console.log('Share with:', shareWith);
             if(shareWith){
                 const shareStmt = db.prepare(`INSERT INTO convention_card_shares (card_id, shared_with, permission_level) VALUES (?, ?, ?)`);
-                shareStmt.run(cardId, shareWith, permission_level);
+                const result =shareStmt.run(cardId, shareWith, permission_level);
+                if (result.changes === 0) {
+                    console.log('Failed to insert into convention_card_shares table');
+                    throw new Error('The convention card could not be shared');
+                }
             }
         })
 
