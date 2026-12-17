@@ -2307,7 +2307,8 @@ async function populateExistingConventionCardsInSelect(userid) {
     option = document.createElement('option');
     option.value = cc.id;
     //no permission level is same as view permission level
-    option.dataset.permissionLevel = cc.permission_level ? cc.permission_level : 'view';
+    option.dataset.permissionLevel = 
+     cc.created_by===userid?'edit':cc.permission_level ? cc.permission_level : 'view';
     const cardName = cc.card_name.trim() ? cc.card_name.trim() : 'No Name';
     const partnership = cc.partnershipnameinput.trim() ? cc.partnershipnameinput.trim() : 'No Partnership';
     option.textContent = `Nm: ${cardName} Prtship: ${partnership}`;
