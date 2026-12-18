@@ -2595,7 +2595,7 @@ CC_form.addEventListener('submit', async (event) => {
 
     swal('Success', 'Convention card created/saved successfully', 'success');
 
-    await closeconventioncardmodal(true);
+    document.getElementById('conventioncardmodal').style.display = 'none';
 
   } catch (error) {
     console.error('Error submitting form:', error);
