@@ -2307,8 +2307,8 @@ async function populateExistingConventionCardsInSelect(userid) {
     option = document.createElement('option');
     option.value = cc.id;
     //no permission level is same as view permission level
-    option.dataset.permissionLevel = 
-     cc.created_by===userid?'edit':cc.permission_level ? cc.permission_level : 'view';
+    option.dataset.permissionLevel =
+      cc.created_by === userid ? 'edit' : cc.permission_level ? cc.permission_level : 'view';
     const cardName = cc.card_name.trim() ? cc.card_name.trim() : 'No Name';
     const partnership = cc.partnershipnameinput.trim() ? cc.partnershipnameinput.trim() : 'No Partnership';
     option.textContent = `Nm: ${cardName} Prtship: ${partnership}`;
@@ -2316,7 +2316,7 @@ async function populateExistingConventionCardsInSelect(userid) {
   });
 }
 
-async function displayconventioncardform(isNew,useTemplate) {
+async function displayconventioncardform(isNew, useTemplate) {
   const conventionCardModal = document.getElementById('conventioncardmodal');
   if (conventionCardModal) {
     conventionCardModal.style.display = 'block';
@@ -2347,12 +2347,12 @@ async function displayconventioncardform(isNew,useTemplate) {
     if (sharecardwithselectEl) {
       // populate the select element with existing player names
       sharecardwithselectEl.innerHTML = '';
-      
+
       // const res = await fetch(`/playerdata?sortcolumn=${document.getElementById('playertable').dataset.sortcolumn}&sortorder=${document.getElementById('playertable').dataset.sortorder}`);
       const res = await fetch(`/playerdata?sortcolumn=last&sortorder=asc`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
-      
+
       sharecardwithselectEl.innerHTML = '';
       const defaultOption = document.createElement('option');
       defaultOption.value = '';
@@ -2365,13 +2365,13 @@ async function displayconventioncardform(isNew,useTemplate) {
         sharecardwithselectEl.appendChild(option);
       });
     }
-    
+
     const el = document.getElementById('convention_card_form');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.setAttribute('tabindex', '-1');
       el.focus();
-    }else{
+    } else {
       console.warn('Convention card form not found to scroll into view and focus.');
     }
   }
@@ -2451,7 +2451,7 @@ function serializeConventionCardForm(form) {
     if (!el.name || el.disabled) return;
 
     if (el.type === 'checkbox') {
-      payload[el.name] = el.checked===true?1:0;
+      payload[el.name] = el.checked === true ? 1 : 0;
       return;
     }
 
@@ -2530,7 +2530,7 @@ function applyConventionCardDataToForm(form, data) {
 
   //handle shared_with separately since what is stored in the payload 
   //is the player id
-  
+
   const sharedWithPlayerId = data.shared_with ?? null;
   if (sharedWithPlayerId) {
     const shareWithSelectEl = form.querySelector('#sharecardwithselect');
@@ -2595,6 +2595,8 @@ CC_form.addEventListener('submit', async (event) => {
 
     swal('Success', 'Convention card created/saved successfully', 'success');
 
+    await closeconventioncardmodal(true);
+
   } catch (error) {
     console.error('Error submitting form:', error);
     swal('Error', error.message, 'error');
@@ -2617,7 +2619,7 @@ existingConventionCardSelectEl.addEventListener('change', (event) => {
         const form = document.getElementById('convention_card_form');
         applyConventionCardDataToForm(form, data);
 
-        
+
       } catch (error) {
         swal('Error', error.message, 'error');
       }
@@ -2681,7 +2683,7 @@ existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => 
         const form = document.getElementById('convention_card_form');
         applyConventionCardDataToForm(form, data);
 
-        
+
       } catch (error) {
         swal('Error', error.message, 'error');
       }
@@ -2689,7 +2691,7 @@ existingConventionCardSelectForTemplateEl.addEventListener('change', (event) => 
 });
 
 document.getElementById('cancelConventionCardBtn').addEventListener('click', async () => {
-  await closeconventioncardmodal();
+  await closeconventioncardmodal(false);
 });
 
 function printConventionCard() {
@@ -2712,12 +2714,14 @@ document.getElementById('downloadConventionCardBtn').addEventListener('click', a
   printConventionCard();
 });
 
-async function closeconventioncardmodal() {
+async function closeconventioncardmodal(confirm) {
   // inform the user that the convention card changes if any will not be saved
   // and allow the user to cancel the operation if they choose to.
-  const confirmDeletion = await showCustomYesNo('Are you sure you want to cancel? Any changes to the convention card will not be saved.') 
-  if (!confirmDeletion) {
-    return
+  if (confirm) {
+    const confirmDeletion = await showCustomYesNo('Are you sure you want to cancel? Any changes to the convention card will not be saved.')
+    if (!confirmDeletion) {
+      return
+    }
   }
   document.getElementById('conventioncardmodal').style.display = 'none';
 }
